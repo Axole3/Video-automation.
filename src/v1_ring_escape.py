@@ -13,11 +13,12 @@ import numpy as np
 from common import (W, H, VideoWriter, Mixer, mux, text, text_width, rounded_rect,
                     hex2rgb, ease_out_back, ease_out, pluck, bell, noise_burst,
                     kick, whoosh, midi)
+from cta import pop, cta_pill, end_actions
 
 FPS = 60
 SUB = 8
 DT = 1 / (FPS * SUB)
-CX, CY = 540, 1010
+CX, CY = 540, 985
 N_RINGS = 13
 R0, DR = 130, 28
 BALL_R = 17
@@ -48,6 +49,24 @@ def hsv(h, s, v):
 
 
 RING_COLORS = [hsv((0.55 + k * 0.045) % 1, 0.75, 1.0) for k in range(N_RINGS)]
+
+# ---- per-video config (defaults = the original video)
+TITLE = ("WHICH BALL BREAKS", "THE MOST RINGS?")
+CTAS = []          # (fraction of race, kind, label)
+END_ITEMS = []     # [(kind, label)] - empty -> original outro text
+RACE_DUR = None
+
+
+def apply_config(cfg):
+    g = globals()
+    for k, v in cfg.items():
+        g[k] = v
+    g["RING_COLORS"] = [hsv((0.55 + k * 0.045) % 1, 0.75, 1.0) for k in range(g["N_RINGS"])]
+
+
+def fit(c, s, size, maxw=980):
+    w = text_width(c, s, size)
+    return size if w <= maxw else size * maxw / w
 
 
 class Sim:
@@ -188,6 +207,8 @@ def search(n=400):
 
 # ---------------------------------------------------------------- render
 def render(seed, out_video, out_audio, out_final):
+    global RACE_DUR
+    RACE_DUR = Sim(seed).run_headless().done_t
     sim = Sim(seed)
     hist = []       # per-frame snapshot
     total = None
@@ -347,13 +368,15 @@ def draw_frame(c, sim, t, particles, trails, flashes, popups, total):
                  stroke=10, alpha=1 - max(0, (a - 0.5) / 0.4))
 
     # ---------------- header
-    hook_s = ease_out_back(t / 0.35)
-    text(c, "WHICH BALL BREAKS", W / 2, 205, 78 * hook_s, stroke=12)
-    text(c, "THE MOST RINGS?", W / 2, 295, 78 * hook_s, (1, 0.85, 0.2), stroke=12)
+    hook_s = pop(t)
+    text(c, TITLE[0], W / 2, 205, fit(c, TITLE[0], 78) * hook_s, stroke=12)
+    text(c, TITLE[1], W / 2, 295, fit(c, TITLE[1], 78) * hook_s, (1, 0.85, 0.2), stroke=12)
     # scoreboard
     lead = max(sim.score)
-    chip_w, gap = 220, 16
-    x0 = W / 2 - (4 * chip_w + 3 * gap) / 2
+    nb = len(BALLS)
+    gap = 16
+    chip_w = min(260, (940 - (nb - 1) * gap) / nb)
+    x0 = W / 2 - (nb * chip_w + (nb - 1) * gap) / 2
     for i, (name, hx) in enumerate(BALLS):
         col = hex2rgb(hx)
         x = x0 + i * (chip_w + gap)
@@ -365,14 +388,21 @@ def draw_frame(c, sim, t, particles, trails, flashes, popups, total):
         c.set_source_rgba(*col, 1 if leading else 0.6)
         c.set_line_width(5 if leading else 3)
         c.stroke()
-        text(c, name, x + chip_w / 2, y + 30, 28, col, font="Inter")
+        text(c, name, x + chip_w / 2, y + 30, 28 if nb <= 4 else 23, col, font="Inter")
         bump = 0
         for (t0, bi, *_r) in popups:
             if bi == i and 0 <= t - t0 < 0.25:
                 bump = math.sin((t - t0) / 0.25 * math.pi) * 0.35
         text(c, str(sim.score[i]), x + chip_w / 2, y + 68, 46 * (1 + bump), stroke=0)
     left = N_RINGS - sim.ring
-    if sim.done_t is None:
+    showing_cta = False
+    if RACE_DUR and sim.done_t is None:
+        for (fr, kind, label) in CTAS:
+            t0 = INTRO + fr * (RACE_DUR - INTRO)
+            if t0 <= t <= t0 + 3.2:
+                cta_pill(c, t - t0, kind, label, 1555, dur=3.2)
+                showing_cta = True
+    if sim.done_t is None and not showing_cta:
         text(c, f"RINGS LEFT: {left}", W / 2, 1540, 44, (0.85, 0.85, 0.95), font="Inter")
     # countdown before drop
     if t < INTRO:
@@ -392,10 +422,12 @@ def draw_frame(c, sim, t, particles, trails, flashes, popups, total):
             c.set_source_rgba(0, 0, 0, min(0.65, a * 1.5))
             c.paint()
             s = ease_out_back(a / 0.45)
-            text(c, f"{name}", W / 2, 860, 190 * s, col, stroke=18)
+            text(c, f"{name}", W / 2, 860, fit(c, name, 190) * s, col, stroke=18)
             text(c, "WINS!", W / 2, 1040, 150 * s, (1, 1, 1), stroke=16)
             text(c, f"{sim.score[win]} RINGS", W / 2, 1180, 60 * s, col, font="Inter")
-            if a > 1.0:
+            if a > 1.0 and END_ITEMS:
+                end_actions(c, a - 1.0, 1320, END_ITEMS)
+            elif a > 1.0:
                 b = ease_out_back((a - 1.0) / 0.4)
                 text(c, "Did you call it?", W / 2, 1340, 64 * b, (1, 0.85, 0.2), stroke=10)
                 text(c, "Drop your color below", W / 2, 1430, 46 * b, (1, 1, 1), font="Inter",
@@ -406,7 +438,7 @@ def draw_frame(c, sim, t, particles, trails, flashes, popups, total):
                 x = rr.uniform(0, W)
                 sp = rr.uniform(300, 700)
                 y = -50 + (a * sp + rr.uniform(0, 400)) % 2000
-                cc = hex2rgb(BALLS[rr.randrange(4)][1])
+                cc = hex2rgb(BALLS[rr.randrange(len(BALLS))][1])
                 c.save()
                 c.translate(x + 30 * math.sin(a * 3 + x), y)
                 c.rotate(a * rr.uniform(-6, 6))

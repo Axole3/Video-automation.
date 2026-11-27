@@ -8,6 +8,7 @@ import cairo
 from common import (W, H, VideoWriter, Mixer, mux, text, rounded_rect, hex2rgb,
                     ease_out_back, ease_out, pluck, bell, kick, tick, whoosh, pad, midi,
                     FONT_BLACK)
+from cta import pop, cta_pill, end_actions
 
 FPS = 60
 HOOK = 1.5            # seconds of hook before the clock starts
@@ -15,6 +16,18 @@ RUN = 12.5            # how long the clock runs
 OUTRO = 3.0
 CX, CY = 540, 980
 TARGET = 10.0
+
+# ---- per-video config (defaults = the original video)
+SPEED = 1.0          # clock seconds per real second
+BLIND_AFTER = None   # clock seconds after which digits fade to near-invisible
+TITLE = None         # (line1, line2); default built from TARGET
+SUBTITLE = "Pause or screenshot. One try."
+CTAS = []            # (clock seconds, kind, label)
+END_ITEMS = []
+
+
+def apply_config(cfg):
+    globals().update(cfg)
 
 
 def lerp(a, b, t):
@@ -57,10 +70,14 @@ def render(out_video, out_audio, out_final):
         c = vw.ctx()
         rel_f = min(max(0, f - start_f), run_f)
         # centiseconds from integer frame count (exact: frame 600 -> 10.00)
-        cs = rel_f * 100 // FPS
+        cs = int(round(rel_f * 100 * SPEED)) // FPS
+        if rel_f == round(TARGET * FPS / SPEED):
+            cs = int(round(TARGET * 100))   # guarantee the exact target frame exists
         v = cs / 100
-        col = clock_color(v)
-        tension = max(0.0, min(1.0, (v - 6) / 4)) if f >= start_f else 0
+        vn = v * 10 / TARGET           # normalised to a 10-second scale
+        col = clock_color(vn)
+        tension = max(0.0, min(1.0, (vn - 6) / 4)) if f >= start_f else 0
+        hidden = BLIND_AFTER is not None and v >= BLIND_AFTER and f < start_f + run_f
 
         # background
         g = cairo.RadialGradient(CX, CY, 50, CX, CY, 1300)
@@ -74,15 +91,16 @@ def render(out_video, out_audio, out_final):
             c.fill()
 
         # header
-        hs = ease_out_back(t / 0.35)
-        text(c, "STOP IT AT", W / 2, 260, 96 * hs, stroke=12)
-        text(c, "EXACTLY 10.00", W / 2, 375, 110 * hs, hex2rgb("#ffd23b"), stroke=14)
-        if t > 0.4:
-            b = ease_out_back((t - 0.4) / 0.35)
-            rounded_rect(c, W / 2 - 360, 455, 720, 90, 45)
+        hs = pop(t)
+        l1, l2 = TITLE or ("STOP IT AT", f"EXACTLY {TARGET:.2f}")
+        text(c, l1, W / 2, 260, 96 * hs, stroke=12)
+        text(c, l2, W / 2, 375, 110 * hs, hex2rgb("#ffd23b"), stroke=14)
+        if t > 0.2:
+            b = ease_out_back((t - 0.2) / 0.35)
+            rounded_rect(c, W / 2 - 400, 455, 800, 90, 45)
             c.set_source_rgba(1, 1, 1, 0.12 * b)
             c.fill()
-            text(c, "Pause or screenshot. One try.", W / 2, 500, 44 * b, font="Inter")
+            text(c, SUBTITLE, W / 2, 500, 42 * b, font="Inter")
 
         # ring progress (one full lap per second, plus outer 10s track)
         ring_r = 330
@@ -92,14 +110,14 @@ def render(out_video, out_audio, out_final):
         c.arc(CX, CY, ring_r, 0, 2 * math.pi)
         c.stroke()
         prog = min(v / TARGET, 1.0)
-        if prog > 0:
+        if prog > 0 and not hidden:
             c.set_source_rgb(*col)
             c.arc(CX, CY, ring_r, -math.pi / 2, -math.pi / 2 + 2 * math.pi * prog)
             c.stroke()
         # sub-second sweeping dot
         frac = v % 1
         a = -math.pi / 2 + 2 * math.pi * frac
-        c.set_source_rgba(1, 1, 1, 0.9 if f >= start_f else 0.3)
+        c.set_source_rgba(1, 1, 1, 0.0 if hidden else (0.9 if f >= start_f else 0.3))
         c.arc(CX + (ring_r - 60) * math.cos(a), CY + (ring_r - 60) * math.sin(a), 14, 0, 2 * math.pi)
         c.fill()
         # tick marks
@@ -118,11 +136,19 @@ def render(out_video, out_audio, out_final):
             ph = (t * bpm / 60) % 1
             pulse = 1 + 0.05 * tension * math.exp(-ph * 8)
         s = f"{v:05.2f}"
-        draw_digits(c, s, CX, CY, 190 * pulse, col)
+        if hidden:
+            # faint digits: invisible while playing, readable on a paused screenshot
+            c.push_group()
+            draw_digits(c, s, CX, CY, 190, (1, 1, 1))
+            c.pop_group_to_source()
+            c.paint_with_alpha(0.06)
+            text(c, "HIDDEN", CX, CY - 175, 44, hex2rgb("#ff3b5c"), font="Inter")
+        else:
+            draw_digits(c, s, CX, CY, 190 * pulse, col)
         text(c, "seconds", CX, CY + 140, 40, (1, 1, 1), font="Inter", alpha=0.6)
 
         # one-frame easter egg exactly at 10.00
-        if cs == 1000 and f >= start_f:
+        if cs == int(round(TARGET * 100)) and f >= start_f:
             c.set_source_rgba(*hex2rgb("#ffd23b"), 0.25)
             c.paint()
             text(c, "YOU'RE A LEGEND", W / 2, 1450, 82, hex2rgb("#ffd23b"), stroke=12)
@@ -133,6 +159,10 @@ def render(out_video, out_audio, out_final):
             n = math.ceil(remain / 0.5)
             if t > 0.6:
                 text(c, "READY?" if n > 1 else "GO", W / 2, 1450, 90, stroke=12)
+        for (cv, kind, label) in CTAS:
+            t0 = HOOK + cv / SPEED
+            if f < start_f + run_f:
+                cta_pill(c, t - t0, kind, label, 1450, dur=2.6)
 
         # outro
         if f >= start_f + run_f:
@@ -142,10 +172,12 @@ def render(out_video, out_audio, out_final):
             s1 = ease_out_back(a / 0.4)
             text(c, "WHAT DID", W / 2, 820, 120 * s1, stroke=14)
             text(c, "YOU GET?", W / 2, 960, 120 * s1, hex2rgb("#ffd23b"), stroke=14)
-            if a > 0.5:
+            if a > 0.5 and END_ITEMS:
+                end_actions(c, a - 0.5, 1130, END_ITEMS)
+            elif a > 0.5:
                 b = ease_out_back((a - 0.5) / 0.4)
                 text(c, "Comment your time", W / 2, 1110, 62 * b, font="Inter", stroke=8)
-                text(c, "Something happens at 10.00 exactly...", W / 2, 1200, 42 * b,
+                text(c, f"Something happens at {TARGET:.2f} exactly...", W / 2, 1200, 42 * b,
                      (1, 1, 1), font="Inter", stroke=8, alpha=0.85)
         vw.write()
     vw.close()
@@ -161,12 +193,15 @@ def render(out_video, out_audio, out_final):
     mx.add(st, bell(midi(79), 1.0), 0.45)
     mx.add(st, kick(), 0.6)
     # ticking every second for the whole run
-    for k in range(1, int(RUN) + 1):
-        mx.add(st + k, tick(), 0.45)
+    k = 1
+    while k / SPEED < RUN:
+        if BLIND_AFTER is None or k < BLIND_AFTER:
+            mx.add(st + k / SPEED, tick(), 0.45)
+        k += 1
     # heartbeat: speeds up toward 10s
     tt = st + 0.3
     while tt < st + RUN:
-        v = tt - st
+        v = (tt - st) * SPEED * 10 / TARGET
         tension = max(0.0, min(1.0, (v - 3) / 7))
         bpm = 70 + 90 * tension
         vol = 0.35 + 0.5 * tension
@@ -175,7 +210,7 @@ def render(out_video, out_audio, out_final):
         tt += 60 / bpm
     # tension drone
     mx.add(st, pad([midi(45), midi(52), midi(57)], RUN, vol=0.10), 1.0)
-    mx.add(st + 6, pad([midi(46), midi(53), midi(58)], RUN - 6, vol=0.12), 1.0)
+    mx.add(st + RUN / 2, pad([midi(46), midi(53), midi(58)], RUN / 2, vol=0.12), 1.0)
     # outro sting
     ot = st + RUN
     mx.add(ot - 0.1, whoosh(0.4, False), 0.4)

@@ -8,6 +8,7 @@ import cairo
 from common import (W, H, VideoWriter, Mixer, mux, text, rounded_rect, hex2rgb,
                     ease_out_back, ease_out, pluck, bell, kick, hat, snare, tick,
                     whoosh, bass, pad, midi)
+from cta import pop, cta_pill, end_actions, icon_heart
 
 FPS = 30
 # (normal, odd, cols, rows, seconds, label, accent, font)
@@ -24,6 +25,17 @@ REVEAL = 1.6
 OUTRO = 3.8
 CARD = (60, 540, 960, 960)  # x, y, w, h
 
+# ---- per-video config (defaults = the original video)
+PART = None          # e.g. "PART 2"
+SALT = 0             # changes where the odd one hides
+REVEAL_CTA = False   # "double-tap if you found it" heart on reveals
+END_ITEMS = []       # [(kind, label)] for the outro
+MID_CTA = None       # (level index, kind, label) shown during a level's banner+play
+
+
+def apply_config(cfg):
+    globals().update(cfg)
+
 
 def build_timeline():
     tl = []
@@ -36,7 +48,7 @@ def build_timeline():
 
 
 def odd_pos(i, cols, rows):
-    rnd = random.Random(1000 + i * 17)
+    rnd = random.Random(1000 + i * 17 + SALT * 7919)
     while True:
         cx, cy = rnd.randrange(cols - 1), rnd.randrange(1, rows - 1)
         if cx >= 1 or i == 0:
@@ -103,7 +115,12 @@ def render(out_video, out_audio, out_final):
                 cur = seg
         if t < INTRO:
             draw_bg(c, hex2rgb("#7b3bff"))
-            s = ease_out_back(t / 0.4)
+            s = pop(t)
+            if PART:
+                rounded_rect(c, W / 2 - 130, 470, 260, 80, 40)
+                c.set_source_rgb(1, 1, 1)
+                c.fill()
+                text(c, PART, W / 2, 510, 46, (0.1, 0.05, 0.2))
             text(c, "FIND THE", W / 2, 640, 110 * s, stroke=14)
             text(c, "ODD ONE OUT", W / 2, 770, 110 * s, (1, 0.85, 0.2), stroke=14)
             if t > 0.5:
@@ -166,7 +183,17 @@ def render(out_video, out_audio, out_final):
             else:
                 ra = (t - cur["reveal"])
                 s = ease_out_back(ra / 0.3)
-                text(c, "FOUND IT?", W / 2, 1600, 90 * s, (1, 1, 1), stroke=12)
+                if REVEAL_CTA:
+                    text(c, "FOUND IT?", W / 2 + 50, 1600, 84 * s, (1, 1, 1), stroke=12)
+                    hb = 1 + 0.25 * max(0, math.sin(ra * 2 * math.pi * 1.8))
+                    tw = 84 * 0.0 + 230
+                    icon_heart(c, W / 2 - tw - 20, 1600, 95 * s * hb)
+                    text(c, "double-tap if you got it", W / 2, 1690, 40 * s, font="Inter",
+                         stroke=6, alpha=0.9)
+                else:
+                    text(c, "FOUND IT?", W / 2, 1600, 90 * s, (1, 1, 1), stroke=12)
+            if MID_CTA and MID_CTA[0] == i and t < cur["reveal"]:
+                cta_pill(c, t - cur["start"], MID_CTA[1], MID_CTA[2], 470, dur=cur["reveal"] - cur["start"])
         else:
             # outro
             a = t - tl[-1]["end"]
@@ -183,7 +210,9 @@ def render(out_video, out_audio, out_final):
                                                 "#9be83b", "#2ee86e"][k]))
                     c.fill()
                     text(c, str(k), xx, 980, 70 * b, (0.05, 0.05, 0.08))
-            if a > 1.0:
+            if a > 1.0 and END_ITEMS:
+                end_actions(c, a - 1.0, 1160, END_ITEMS)
+            elif a > 1.0:
                 b = ease_out_back((a - 1.0) / 0.4)
                 text(c, "Comment your score", W / 2, 1150, 62 * b, font="Inter", stroke=8)
                 text(c, "& tag someone who'd fail", W / 2, 1240, 52 * b, (1, 0.85, 0.2),

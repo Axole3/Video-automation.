@@ -56,3 +56,54 @@ it by pausing or screenshotting at exactly the right moment.
   the original audio for an extra boost. Keep the original audio as the main track, because the
   bounce notes and ticks are part of the hook.
 - Use the same captions on all three platforms. On YouTube, put the title in the Shorts title field.
+
+---
+
+# Batch 2: 10 more videos (04–13)
+
+**What's new:** every video now has on-screen prompts that point toward the like, comment, save,
+share and follow buttons:
+- **Mid-video prompts** slide in from the right with an icon and arrows pointing at the button
+  column: "Comment your color NOW", "Double-tap if yours is winning", "Send this to your rival".
+- **"Found it? ❤ double-tap if you got it"** appears after every answer in the puzzle videos.
+- **End screens** stack three actions: Comment, Save/Share, and Follow for the next part.
+- **The hook text is visible on the very first frame**, so thumbnails and the first second
+  grab attention right away.
+- **"Part 2 / Part 3" naming** gives people a reason to follow for the next one.
+
+| # | File | Length | Caption | Hashtags |
+|---|------|--------|---------|----------|
+| 04 | `04_ring_race_part2.mp4` | 38s | `Part 2 🔥 Pick a color before it starts, no switching 👀` | `#satisfying #physics #simulation #marblerace #fyp` |
+| 05 | `05_ring_duel_red_vs_blue.mp4` | 37s | `RED or BLUE? 🔴🔵 Decided by ONE ring…` | `#redvsblue #satisfying #simulation #1v1 #fyp` |
+| 06 | `06_ring_six_ball_chaos.mp4` | 38s | `6 balls, 15 rings, pure chaos 😵 Which color are you?` | `#satisfying #oddlysatisfying #physics #chaos #fyp` |
+| 07 | `07_ring_comeback.mp4` | 48s | `Nobody predicted this ending 😳 Watch till the end` | `#comeback #satisfying #simulation #underdog #fyp` |
+| 08 | `08_odd_one_out_part2.mp4` | 45s | `Part 2 🧠 Level 5 broke my brain. Your score?` | `#brainteaser #puzzle #iqtest #challenge #fyp` |
+| 09 | `09_odd_one_out_part3.mp4` | 45s | `Part 3 👀 If you get 5/5 you're built different` | `#brainteaser #findtheoddone #puzzle #challenge #fyp` |
+| 10 | `10_odd_one_out_part4.mp4` | 45s | `Part 4 😤 This one is evil. Comment your score` | `#brainteaser #puzzle #iqtest #eyetest #fyp` |
+| 11 | `11_stop_at_7_77.mp4` | 15s | `Stop it at EXACTLY 7.77 ⏱️ (there's a secret frame)` | `#challenge #stopwatch #reactiontest #fyp` |
+| 12 | `12_stop_blind_timer.mp4` | 17s | `The numbers vanish at 3s 😵 Can you still hit 10.00?` | `#challenge #blindtimer #reactiontest #tryit #fyp` |
+| 13 | `13_stop_2x_speed.mp4` | 11s | `It's at 2x speed. Stop at 10.00. Impossible? 😭` | `#challenge #stopwatch #2xspeed #reactiontest #fyp` |
+
+**YouTube titles:** use the caption text plus ` #shorts`.
+
+## Secrets to mention in pinned comments
+- **11 / 13:** a hidden "YOU'RE A LEGEND" frame appears only at the exact target time.
+- **12 (blind timer):** the real time is still there as very faint digits. Pause and look closely
+  to see your exact time.
+
+## Posting schedule (don't dump all 10 at once)
+Posting too many at once splits your audience. Spread them over about 4 days, 2–3 a day,
+mixing the formats:
+
+| Day | Morning (~12pm) | Afternoon (~5pm) | Evening (~8pm) |
+|-----|-----------------|------------------|----------------|
+| 1 | 13 (2x speed) | 05 (Red vs Blue) | 08 (Odd Pt.2) |
+| 2 | 11 (7.77) | 04 (Ring Pt.2) | 09 (Odd Pt.3) |
+| 3 | 12 (Blind) | 06 (6-ball chaos) | |
+| 4 | 10 (Odd Pt.4) | 07 (Comeback) | |
+
+Post whichever one performs best again on another platform, or a few weeks later.
+
+**Note on Reels/Facebook:** Meta can reduce reach for heavy "like if…" bait. The prompts here are
+mild ("double-tap if you got it", "save & try again"), but if a Reel underperforms, the
+comment-focused ones (05, 08–12) are the safest picks there.
