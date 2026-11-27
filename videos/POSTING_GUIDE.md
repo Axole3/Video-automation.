@@ -107,3 +107,40 @@ Post whichever one performs best again on another platform, or a few weeks later
 **Note on Reels/Facebook:** Meta can reduce reach for heavy "like if…" bait. The prompts here are
 mild ("double-tap if you got it", "save & try again"), but if a Reel underperforms, the
 comment-focused ones (05, 08–12) are the safest picks there.
+
+---
+
+# Batch 3: 10 completely new formats (14–23)
+
+Three of them use a real liquid simulation: thousands of particles that pour, splash and spill.
+All of them keep the button prompts from batch 2 (comment / double-tap / save / share / follow).
+
+| # | File | Length | Caption | Hashtags |
+|---|------|--------|---------|----------|
+| 14 | `14_liquid_will_it_overflow.mp4` 💧 | 19s | `Will it overflow? 🤔 Comment YES or NO before the ball drops` | `#satisfying #liquid #physics #prediction #fyp` |
+| 15 | `15_liquid_plinko.mp4` 💧 | 15s | `Rainbow liquid Plinko 🌈 Which bin gets the most? A–E 👇` | `#satisfying #plinko #liquid #oddlysatisfying #fyp` |
+| 16 | `16_liquid_which_cup_fills_first.mp4` 💧 | 16s | `Which cup fills first? 🧠 Most people pick wrong` | `#puzzle #brainteaser #liquid #satisfying #fyp` |
+| 17 | `17_illusion_black_and_white.mp4` | 28s | `Stare at the red dot… then trust me 🤯 (it's black & white)` | `#illusion #opticalillusion #mindblown #brain #fyp` |
+| 18 | `18_say_the_color_test.mp4` | 35s | `Say the COLOR not the word 😵 How far did you get?` | `#brainteaser #challenge #stroop #tryit #fyp` |
+| 19 | `19_hidden_number_test.mp4` | 33s | `What numbers do you see? 👀 Plate 5 is evil` | `#eyetest #challenge #illusion #puzzle #fyp` |
+| 20 | `20_memory_test.mp4` | 44s | `Memory test 🧠 3 rounds, comment your score /3` | `#memorytest #brainteaser #challenge #iqtest #fyp` |
+| 21 | `21_mind_reading_trick.mp4` | 42s | `I can read your mind 🔮 Follow every step… did I get you?` | `#mindreading #magictrick #mindblown #trick #fyp` |
+| 22 | `22_would_you_rather.mp4` | 43s | `Would you rather? 🤔 Comment your 7 letters, find your twin` | `#wouldyourather #thisorthat #questions #fyp` |
+| 23 | `23_pick_a_gift.mp4` | 23s | `Pick a gift 🎁 1, 2, 3 or 4? Comment what you got 😭` | `#pickone #choose #gift #fun #fyp` |
+
+**YouTube titles:** caption text plus ` #shorts`.
+
+## Pinned-comment ideas
+- **14:** `Who said NO? 😂` · **15:** `Bin A fans where you at` · **16:** `Explain your answer 👇`
+- **17:** `Did your brain fill in the colors?` · **19:** `Answers: 12, 74, 6, 29, 45`
+- **21:** `It works on most people, but not everyone. Did it get you?` · **23:** `Who got the sock 💀`
+
+## Posting schedule (4 days)
+| Day | ~12pm | ~5pm | ~8pm |
+|-----|-------|------|------|
+| 1 | 14 (Overflow 💧) | 21 (Mind reading) | 17 (Illusion) |
+| 2 | 15 (Plinko 💧) | 23 (Pick a gift) | 18 (Say the color) |
+| 3 | 16 (Cups 💧) | 22 (Would you rather) | |
+| 4 | 19 (Hidden numbers) | 20 (Memory test) | |
+
+The shortest ones (14–16, 23) loop the best. Post them at your busiest time.
