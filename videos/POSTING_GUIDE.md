@@ -144,21 +144,3 @@ All of them keep the button prompts from batch 2 (comment / double-tap / save / 
 | 4 | 19 (Hidden numbers) | 20 (Memory test) | |
 
 The shortest ones (14–16, 23) loop the best. Post them at your busiest time.
-
----
-
-# Batch 4: "Nah, I'd rather pay Claude $20 a month" (24–26) 🤖
-
-Realistic AI-generated people (Google Veo 3.1 through ElevenLabs), reframed to vertical with a
-hook at the top and word-by-word captions. Each one is 8 seconds and loops well.
-
-| # | File | Caption | Hashtags |
-|---|------|---------|----------|
-| 24 | `24_ai_nah_claude_car_guy.mp4` | `Priorities 💀` | `#claude #ai #priorities #funny #relatable #fyp` |
-| 25 | `25_ai_nah_claude_village.mp4` | `The village will understand 😭` | `#claude #ai #funny #relatable #techtok #fyp` |
-| 26 | `26_ai_nah_claude_lottery.mp4` | `He has his priorities straight 😂` | `#claude #ai #lottery #funny #priorities #fyp` |
-
-**Turn on the AI label when you post these (required):** these show realistic AI-generated
-people, so TikTok ("AI-generated content" toggle), YouTube ("Altered or synthetic content" = Yes)
-and Instagram ("AI info" label) all require you to disclose it. Unlabelled realistic AI video can
-be taken down or have its reach limited. The label doesn't hurt views much.
