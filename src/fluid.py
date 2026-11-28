@@ -27,6 +27,24 @@ class Fluid:
         self.segs = np.zeros((0, 5))     # x1,y1,x2,y2,radius
         self.max_n = max_n
         self.circles = []                # [cx, cy, r] moving colliders
+        self.ab = np.zeros((0, 3))       # pigment absorbance (for subtractive colour mixing)
+        self.mix = 0.0                   # colour diffusion rate (0 = off)
+
+    def _append(self, p, vel, color, tag):
+        n = len(p)
+        self.x = np.vstack([self.x, p])
+        self.v = np.vstack([self.v, vel])
+        self.col = np.vstack([self.col, np.tile(color, (n, 1))])
+        ab = -np.log(np.clip(np.asarray(color, dtype=float), 0.03, 1.0))
+        self.ab = np.vstack([self.ab, np.tile(ab, (n, 1))])
+        self.tag = np.concatenate([self.tag, np.full(n, tag)])
+
+    def fill_points(self, pts, color=(0.2, 0.6, 1.0), tag=0):
+        pts = np.asarray(pts, dtype=float)
+        self._append(pts, np.zeros_like(pts), color, tag)
+
+    def remove_wall(self, idx):
+        self.segs[idx] = [-5000, -5000, -5000, -5000, 1]
 
     # ------------------------------------------------------------ setup
     def add_wall(self, x1, y1, x2, y2, r=6):
@@ -50,10 +68,7 @@ class Fluid:
         n = min(len(p), self.max_n - len(self.x))
         p = p[:n] + rng.uniform(-1, 1, (n, 2))
         vel = np.column_stack([np.full(n, vx), np.full(n, vy)]) + rng.uniform(-10, 10, (n, 2))
-        self.x = np.vstack([self.x, p])
-        self.v = np.vstack([self.v, vel])
-        self.col = np.vstack([self.col, np.tile(color, (n, 1))])
-        self.tag = np.concatenate([self.tag, np.full(n, tag)])
+        self._append(p, vel, color, tag)
 
     # ------------------------------------------------------------ physics
     def step(self, dt):
@@ -72,6 +87,11 @@ class Fluid:
             q = 1 - r / h
             # viscosity impulses
             u = ((v[i] - v[j]) * n).sum(1)
+            if self.mix > 0:
+                dc = (self.ab[j] - self.ab[i]) * (self.mix * q)[:, None]
+                np.add.at(self.ab, i, dc)
+                np.add.at(self.ab, j, -dc)
+                self.col = np.exp(-self.ab)
             m = u > 0
             if m.any():
                 I = (dt * q[m] * (self.sigma * u[m] + self.beta * u[m] ** 2))[:, None] * n[m] * 0.5
@@ -107,6 +127,7 @@ class Fluid:
         keep = (x[:, 1] < H + 200) & (x[:, 0] > -200) & (x[:, 0] < W + 200)
         if not keep.all():
             self.x, self.v, self.col, self.tag = x[keep], self.v[keep], self.col[keep], self.tag[keep]
+            self.ab = self.ab[keep]
 
     def _collide(self, x):
         pr = 4.0  # particle radius
@@ -116,7 +137,7 @@ class Fluid:
             dist = np.sqrt(dx * dx + dy * dy) + 1e-9
             m = dist < r + pr
             if m.any():
-                push = np.minimum(r + pr - dist[m], 12.0)
+                push = np.minimum(r + pr - dist[m], 6.0)
                 x[m, 0] += dx[m] / dist[m] * push
                 x[m, 1] += dy[m] / dist[m] * push
         for x1, y1, x2, y2, r in self.segs:

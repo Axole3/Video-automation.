@@ -144,3 +144,27 @@ All of them keep the button prompts from batch 2 (comment / double-tap / save / 
 | 4 | 19 (Hidden numbers) | 20 (Memory test) | |
 
 The shortest ones (14–16, 23) loop the best. Post them at your busiest time.
+
+---
+
+# Batch 5: 10 more liquid videos (24–33) 💧
+
+All of them use real liquid simulation and the usual comment, double-tap, save, share and follow prompts.
+
+| # | File | Length | Result | Caption | Hashtags |
+|---|------|--------|--------|---------|----------|
+| 24 | `24_liquid_which_ball_overflows.mp4` | 13s | Ball 2 (not the biggest!) | `Which ball makes it overflow? 1, 2 or 3 👀` | `#satisfying #liquid #physics #prediction #fyp` |
+| 25 | `25_liquid_plinko_7_bins.mp4` | 16s | Bin A | `Rainbow liquid Plinko pt.2 🌈 Pick a bin A–G` | `#satisfying #plinko #liquid #oddlysatisfying #fyp` |
+| 26 | `26_liquid_which_cup_fills_first_pt2.mp4` | 23s | Cup A | `Which cup fills first? Part 2 🧠` | `#puzzle #brainteaser #liquid #satisfying #fyp` |
+| 27 | `27_liquid_color_race_lanes.mp4` | 11s | Green | `Pick a color before the gates open 🔴🔵🟢🟡` | `#satisfying #race #liquid #simulation #fyp` |
+| 28 | `28_liquid_guess_the_final_color.mp4` | 19s | Muddy brown | `Blue + yellow + red = ? Guess before the end 🎨` | `#colormixing #satisfying #paint #liquid #fyp` |
+| 29 | `29_liquid_hourglass_how_long.mp4` | 14s | 6.5 seconds | `How long until it empties? Comment your guess ⏳` | `#hourglass #satisfying #guess #liquid #fyp` |
+| 30 | `30_liquid_which_glass_holds_more.mp4` | 14s | The same! | `Which glass holds more? Most people get this wrong 🤯` | `#brainteaser #illusion #liquid #mindblown #fyp` |
+| 31 | `31_liquid_dam_break_houses.mp4` | 9s | House 1 | `The dam breaks… which house floods first? 🌊` | `#dambreak #satisfying #physics #liquid #fyp` |
+| 32 | `32_liquid_funnel_race.mp4` | 11s | Funnel 3 | `Which funnel empties first? 1, 2 or 3 🤔` | `#satisfying #physics #funnel #liquid #fyp` |
+| 33 | `33_liquid_which_shape_fills_first.mp4` | 11s | Shape 1 (the V) | `Which shape fills first? Think carefully 🧐` | `#brainteaser #geometry #satisfying #liquid #fyp` |
+
+**Pinned-comment ideas:** 24 `Who said ball 3? 😂` · 30 `It's the same amount. Your eyes lied 👀` ·
+29 `Closest guess gets pinned 📌` · 31 `Nobody picks house 1 😭`
+
+**Schedule:** post 2–3 a day. The short ones (27, 31, 32, 33) loop best, so post them at your peak time.
