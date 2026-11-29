@@ -79,6 +79,21 @@ STORIES = {
             (4, 0.1, "pop", 0.12), (4, 0.35, "pop", 0.10), (4, 0.6, "pop", 0.10),
             (5, 0.2, "footstep_01", 0.2)],
         amb=("bubbles_loop", 2, 3, 0.05), amb2=("rain_loop", 6, 7, 0.10)),
+    "E": dict(out="51_the_blind_date.mp4", lines=[
+        ("For six months, they talked every night.", 1, {"six", "months,"}),
+        ("She laughed at all his jokes.", 2, {"laughed"}),
+        ("She said: I don't care what you look like.", 3, {"don't", "care"}),
+        ("So he finally asked to meet. He ironed his best shirt.", 4, {"meet.", "best"}),
+        ("He combed his hair. Ten times.", 5, {"Ten", "times."}),
+        ("He got to the café early. With her favorite flowers.", 6, {"early.", "flowers."}),
+        ("She walked in. She looked right at him...", 7, {"right", "him..."}),
+        ("and kept walking.", 6, {"walking."}),
+        ("He sat there until closing.", 8, {"closing."}),
+        ("Looks don't matter... until they see you.", None, {"see", "you."}),
+    ], sfx=[(1, 0.4, "tick", 0.06), (3, 0.3, "air_hiss_1", 0.05), (5, 0.2, "pop", 0.06),
+            (6, 0.0, "ding_2", 0.06), (6, 0.5, "footstep_01", 0.22), (7, 0.0, "footstep_02", 0.22),
+            (7, 0.4, "footstep_01", 0.2), (7, 0.8, "footstep_02", 0.16), (7, 1.3, "ding_2", 0.05)],
+        amb=("bus_interior", 5, 8, 0.06)),
 }
 
 

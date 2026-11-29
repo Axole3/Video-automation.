@@ -225,6 +225,7 @@ two in Spanish, each with its own voice, characters and setting.
 | 48 | `48_la_cartera.mp4` | ES | Ricardo (latino, cálido) | 25s | Un hombre sin hogar devuelve una cartera llena de dinero | `¿Tú la habrías devuelto? 💭` |
 | 49 | `49_el_socio.mp4` | ES | Mechi (suave) | 38s | Le prestó todo a su mejor amigo… y lo borró del negocio | `Etiqueta a ese "amigo" 💔` |
 | 50 | `50_apariencias.mp4` | ES | Blue (susurrada, melancólica) | 40s | Versión en español de "Looks": "la apariencia no importa"… hasta que sí | `Al final… la apariencia sí importaba 💔` |
+| 51 | `51_the_blind_date.mp4` | EN | Free voice (Kokoro "Nicole", soft female) | 43s | Six months of late-night talks; she sees him… and keeps walking | `Looks don't matter… until they see you 💔` |
 
 **Hashtags (EN):** `#sadstory #storytime #animation #emotional #fyp #wholesome`
 **Hashtags (ES):** `#historiastristes #historia #animacion #parati #reflexion #fyp`
