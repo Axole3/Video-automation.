@@ -53,41 +53,62 @@ BLACK_AT = 36.0
 TOTAL = 40.0
 
 
-def plan():
-    mp3 = os.path.join(B, "voice", "narration.mp3")
-    heard = transcribe(mp3, os.path.join(B, "voice", "narration.words.json"))
-    words = align_script(NARRATION, heard)
-    voice = load_audio(mp3)
-    # split words into the LINES by their starting phrases
-    starts = []
-    wi = 0
+def _script_lines():
+    """Split NARRATION's words (punctuation kept) at each LINES starting phrase."""
+    sw = NARRATION.split()
+    starts, wi = [], 0
     for ph, *_ in LINES:
         p = [norm(x) for x in ph.split()]
-        while wi < len(words):
-            if [norm(w[2]) for w in words[wi:wi + len(p)]] == p:
-                break
+        while [norm(w) for w in sw[wi:wi + len(p)]] != p:
             wi += 1
         starts.append(wi)
-    segs = []
-    for k, (ph, target, img, cy, hl) in enumerate(LINES):
-        a = starts[k]
-        b = starts[k + 1] if k + 1 < len(LINES) else len(words)
-        lw = words[a:b]
-        s0 = max(0.0, lw[0][0] - 0.06)
-        s1 = lw[-1][1] + 0.08
-        segs.append(dict(words=lw, s0=s0, s1=s1, target=target, img=img, cy=cy, hl=hl))
-    # place segments at the reference's timings (never overlapping)
-    t = 0.0
+    return [sw[starts[k]:(starts[k + 1] if k + 1 < len(starts) else len(sw))]
+            for k in range(len(starts))]
+
+
+def plan():
+    """One whispered take per line (build/ring/lines/Lxx.mp3), each placed at its reference time."""
+    ld = os.path.join(B, "lines")
+    heard_all = json.load(open(os.path.join(ld, "words.json")))
+    script = _script_lines()
+    clips = []
+    for k in range(len(LINES)):
+        name = "L%02d.mp3" % (k + 1)
+        a = load_audio(os.path.join(ld, name))
+        hw = heard_all[name]
+        # trim to the spoken part with a small pad, using whisper bounds refined by energy
+        env = np.sqrt(np.convolve(a * a, np.ones(441) / 441, "same"))
+        thr = max(env.max() * 0.04, 1e-4)
+        voiced = np.nonzero(env > thr)[0]
+        s0 = max(0.0, min(hw[0][0], voiced[0] / SR) - 0.04)
+        s1 = min(len(a) / SR, max(hw[-1][1], voiced[-1] / SR) + 0.12)
+        seg = a[int(s0 * SR):int(s1 * SR)].copy()
+        f = int(0.015 * SR)
+        seg[:f] *= np.linspace(0, 1, f)
+        g = int(0.06 * SR)
+        seg[-g:] *= np.linspace(1, 0, g)
+        rms = np.sqrt(np.mean(seg[np.abs(seg) > thr] ** 2) + 1e-12)
+        # map script words (with punctuation) onto whisper timings by index
+        sw = script[k]
+        if len(hw) == len(sw):
+            tim = [(x - s0, y - s0) for x, y, _ in hw]
+        else:
+            dur = hw[-1][1] - hw[0][0]
+            tim = [(hw[0][0] - s0 + dur * i / len(sw), hw[0][0] - s0 + dur * (i + 1) / len(sw))
+                   for i in range(len(sw))]
+        clips.append((seg, rms, list(zip([t[0] for t in tim], [t[1] for t in tim], sw))))
+    ref = np.median([c[1] for c in clips])
+    segs, t = [], 0.0
     out_voice = np.zeros(int((TOTAL + 1) * SR))
-    for sg in segs:
-        start = max(sg["target"], t + 0.15)
-        a = voice[int(sg["s0"] * SR):int(sg["s1"] * SR)]
+    for k, (ph, target, img, cy, hl) in enumerate(LINES):
+        seg, rms, words = clips[k]
+        seg = seg * (ref / rms) ** 0.8            # even out loudness between takes
+        start = max(target, t + 0.15)
         i = int(start * SR)
-        out_voice[i:i + len(a)] += a[:len(out_voice) - i]
-        shift = start - sg["s0"]
-        sg["placed"] = [(x + shift, y + shift, w) for x, y, w in sg["words"]]
-        sg["start"] = start
-        t = start + len(a) / SR
+        out_voice[i:i + len(seg)] += seg[:len(out_voice) - i]
+        segs.append(dict(img=img, cy=cy, hl=hl, start=start,
+                         placed=[(x + start, y + start, w) for x, y, w in words]))
+        t = start + len(seg) / SR
     return segs, out_voice
 
 
