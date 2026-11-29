@@ -4,8 +4,8 @@
 > bubbles, whooshes, clock ticks), all CC0 from OpenGameArt (see `assets/sfx/CREDITS.md`), and
 > none of them has a silent gap.
 
-All three are 1080x1920 (9:16), H.264 + AAC, under 60 seconds, with original music and sound effects
-synthesized in code, so there are no copyright claims. Key text is kept away from the bottom and
+All three are 1080x1920 (9:16), H.264 + AAC, under 60 seconds, with original music made in code and
+CC0 (copyright-free) recorded sound effects, so there are no copyright claims. Key text is kept away from the bottom and
 right edges, where the TikTok and Reels buttons and captions sit.
 
 Each video is built around a reason to **comment** and a reason to **rewatch**, which are the two
