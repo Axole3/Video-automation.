@@ -232,3 +232,37 @@ two in Spanish, each with its own voice, characters and setting.
 
 **Tip:** post the Spanish ones on their own, or on a second account. Mixing languages on one account
 can confuse the algorithm about who to show your videos to.
+
+---
+
+## Batch 8 — 20 "looks" stories (52–61 English, 62–71 Spanish)
+
+Every story follows the same idea: an ugly guy gets hyped over a beautiful woman and loses because of his looks.
+
+- **Pictures:** made with a free image model that runs locally (SDXL-Turbo). An IP-Adapter copies the clay texture and lighting from "Looks".
+- **Voices:** free Kokoro female narrators. English uses Nicole, Heart, Sky and Bella. Spanish uses Dora.
+- **Cost:** no paid credits were used.
+- **Format:** the same as 45, with no music. Add a sad sound in the app.
+
+| # | File | Lang | Hook caption |
+|---|------|------|--------------|
+| 52 | 52_the_gym.mp4 | EN | `She smiled at him every day… or so he thought 💔` |
+| 53 | 53_prom.mp4 | EN | `Three weeks of practice for nothing 🥀` |
+| 54 | 54_the_wedding_dance.mp4 | EN | `He held the purse the whole song 💔` |
+| 55 | 55_the_coffee_cup.mp4 | EN | `Every cup had a heart ☕💔` |
+| 56 | 56_secret_santa.mp4 | EN | `Best gift. Wrong face. 🎁` |
+| 57 | 57_the_love_songs.mp4 | EN | `23 songs. Not one for him. 🎸` |
+| 58 | 58_the_match.mp4 | EN | `One photo was all it took 📱` |
+| 59 | 59_the_umbrella.mp4 | EN | `He gave her shelter… ☔` |
+| 60 | 60_valentines.mp4 | EN | `5 years of cards 💌` |
+| 61 | 61_the_rescue.mp4 | EN | `He saved her life. 🌊` |
+| 62 | 62_la_serenata.mp4 | ES | `Amó la canción… no al cantante 🎺💔` |
+| 63 | 63_el_vals.mp4 | ES | `Un mes ensayando para mirar 💃` |
+| 64 | 64_las_cartas.mp4 | ES | `365 cartas 💌` |
+| 65 | 65_el_mensaje.mp4 | ES | `Nunca fue por él 📱` |
+| 66 | 66_la_panaderia.mp4 | ES | `Le dio todo 🥖💔` |
+| 67 | 67_el_gol.mp4 | ES | `Ganó el partido, perdió a la chica ⚽` |
+| 68 | 68_la_foto.mp4 | ES | `Ni en la foto había lugar para él 📸` |
+| 69 | 69_el_taxi.mp4 | ES | `Fue su chofer. Nunca su opción 🚕` |
+| 70 | 70_el_peluche.mp4 | ES | `Ganó el oso. Nunca su corazón 🧸` |
+| 71 | 71_el_espejo.mp4 | ES | `El corte cambió. Su cara no 💈` |
