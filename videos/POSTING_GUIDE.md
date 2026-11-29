@@ -266,3 +266,39 @@ Every story follows the same idea: an ugly guy gets hyped over a beautiful woman
 | 69 | 69_el_taxi.mp4 | ES | `Fue su chofer. Nunca su opción 🚕` |
 | 70 | 70_el_peluche.mp4 | ES | `Ganó el oso. Nunca su corazón 🧸` |
 | 71 | 71_el_espejo.mp4 | ES | `El corte cambió. Su cara no 💈` |
+
+---
+
+## Batch 9 — 20 more "looks" stories (72–81 English, 82–91 Spanish)
+
+Every story is the same idea again: an ugly guy gets hyped over a beautiful woman and loses because of his looks.
+
+What's improved over batch 8:
+
+- **Pictures:** made with SDXL-Lightning at full resolution, framed as medium shots. This removed most of the double limbs.
+- **Picture checks:** I looked at every picture and re-made the bad ones (grids, the man shown twice, odd faces).
+- **Voices:** Chatterbox with its expression set low and slower pacing, for a softer, sadder, more natural delivery. Narrators alternate between women and men.
+- **Cost:** all free, and still no music.
+
+| # | File | Lang | Narrator | Hook caption |
+|---|------|------|----------|--------------|
+| 72 | 72_the_elevator.mp4 | EN | woman | `Twelve floors. Never close enough. 🛗` |
+| 73 | 73_the_concert.mp4 | EN | man | `He bought her the night… 🎟️💔` |
+| 74 | 74_the_painter.mp4 | EN | woman | `She loved the art. Not the artist. 🎨` |
+| 75 | 75_the_snow_day.mp4 | EN | man | `He cleared her path… ❄️` |
+| 76 | 76_the_library.mp4 | EN | woman | `300 books. Wrong ending. 📚` |
+| 77 | 77_the_birthday_cake.mp4 | EN | man | `He made her wish come true 🎂💔` |
+| 78 | 78_the_dog_walk.mp4 | EN | woman | `At least the dog still loves him 🐶` |
+| 79 | 79_the_karaoke.mp4 | EN | man | `He sang his heart out 🎤` |
+| 80 | 80_the_mechanic.mp4 | EN | woman | `Her hero. Never her man. 🔧` |
+| 81 | 81_the_blind_date_2.mp4 | EN | man | `Her emergency was his face. 💔` |
+| 82 | 82_el_ascensor.mp4 | ES | mujer | `Nunca fue suficiente 🛗` |
+| 83 | 83_la_boda.mp4 | ES | hombre | `Siempre el amigo. Nunca el novio. 💍` |
+| 84 | 84_la_carta_de_amor.mp4 | ES | mujer | `Diez páginas. Una risa. 💌` |
+| 85 | 85_el_restaurante.mp4 | ES | hombre | `Siempre la atendió. Nunca la tuvo. 🍷` |
+| 86 | 86_el_gimnasio.mp4 | ES | mujer | `Cambió su cuerpo. No su suerte. 💪` |
+| 87 | 87_la_lluvia.mp4 | ES | hombre | `Le dio refugio. Otro le dio amor. ☔` |
+| 88 | 88_el_cumpleanos.mp4 | ES | mujer | `Ella ni su nombre 🎁` |
+| 89 | 89_el_vecino.mp4 | ES | hombre | `Un ángel. Pero no el suyo. 👼` |
+| 90 | 90_la_cita.mp4 | ES | mujer | `Lo físico no importaba… hasta que lo vio 💔` |
+| 91 | 91_el_ultimo_baile.mp4 | ES | hombre | `La canción era suya. El baile no. 💃` |
