@@ -206,3 +206,27 @@ for AI visuals, and it's the safe choice.
 
 **Schedule:** these perform best in the evening (8–11pm), when people scroll slower and watch longer.
 Post 1–2 a night instead of all at once.
+
+---
+
+## Batch 7 — Clay stories, one voice line per scene (44–49)
+
+The same format as "The Ring": one voiced line per scene, hard cuts, word-by-word captions with
+yellow keywords, and a black end card. There's no music, so add your own trending sound in the
+app. The real sound effects are already mixed in. Videos 46–49 split evenly: two in English and
+two in Spanish, each with its own voice, characters and setting.
+
+| # | File | Lang | Voice | Length | Story | Caption |
+|---|------|------|-------|--------|-------|---------|
+| 44 | `44_the_ring.mp4` | EN | Clarice (whispered) | 40s | A year saving for a ring; she was already wearing one | `He saved for a whole year… 💍💔` |
+| 45 | `45_looks.mp4` | EN | Clarice (whispered) | 40s | "Looks don't matter" (until they did) | `Turns out looks did matter… 💔` |
+| 46 | `46_sunday_table.mp4` | EN | Jim (old, weathered) | 31s | Grandma sets the table for four; the neighbor kid shows up | `Call your grandma today. 🥺` |
+| 47 | `47_half_a_sandwich.mp4` | EN | Jessica (soft) | 36s | A boy feeds a stray dog; the dog saves the family | `He fed the dog. The dog saved them. 🐶❤️` |
+| 48 | `48_la_cartera.mp4` | ES | Ricardo (latino, cálido) | 25s | Un hombre sin hogar devuelve una cartera llena de dinero | `¿Tú la habrías devuelto? 💭` |
+| 49 | `49_el_socio.mp4` | ES | Mechi (suave) | 38s | Le prestó todo a su mejor amigo… y lo borró del negocio | `Etiqueta a ese "amigo" 💔` |
+
+**Hashtags (EN):** `#sadstory #storytime #animation #emotional #fyp #wholesome`
+**Hashtags (ES):** `#historiastristes #historia #animacion #parati #reflexion #fyp`
+
+**Tip:** post the Spanish ones on their own, or on a second account. Mixing languages on one account
+can confuse the algorithm about who to show your videos to.
