@@ -3,6 +3,9 @@ import numpy as np
 from scipy.signal import lfilter
 
 from common import SR, kick, hat, snare, bass, pad, midi, pluck
+import realsfx
+
+REAL = realsfx.available()
 
 
 def music_bed(mx, start, end, bpm=100, prog=(57, 53, 48, 55), minor=True, vol=1.0,
@@ -37,6 +40,8 @@ def filtered_noise(dur, coef=0.08, seed=0):
 
 def pour_sound(dur, seed=0):
     """Continuous liquid pour: band-limited noise with bubbly amplitude wobble."""
+    if REAL:
+        return realsfx.pour(dur, seed)
     t = np.arange(int(dur * SR)) / SR
     lo = filtered_noise(dur, 0.06, seed)
     hi = filtered_noise(dur, 0.35, seed + 1) - filtered_noise(dur, 0.08, seed + 2)
@@ -46,12 +51,17 @@ def pour_sound(dur, seed=0):
 
 
 def bloop(freq=500, dur=0.12):
+    if REAL:
+        k = int(freq) % 5
+        return realsfx.bubble(k) if k < 3 else realsfx.plop(k)
     t = np.arange(int(dur * SR)) / SR
     f = freq * (1 + 1.5 * t / dur)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30) * 0.5
 
 
 def splash(dur=0.9, seed=5):
+    if REAL:
+        return realsfx.splash(dur, seed)
     t = np.arange(int(dur * SR)) / SR
     n = filtered_noise(dur, 0.25, seed)
     return n * np.exp(-t * 5) * 2.2

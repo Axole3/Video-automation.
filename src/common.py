@@ -190,11 +190,17 @@ def snare(dur=0.22, seed=2):
 
 
 def tick(seed=3):
+    import realsfx
+    if realsfx.available():
+        return realsfx.tick(seed)
     t = _t(0.05)
     return (np.sin(2 * np.pi * 2200 * t) * 0.6 + hat(0.05, seed) * 2) * np.exp(-t * 90)
 
 
 def whoosh(dur=0.5, rising=True, seed=4):
+    import realsfx
+    if realsfx.available():
+        return realsfx.whoosh(dur, rising, seed)
     rng = np.random.default_rng(seed)
     t = _t(dur)
     n = rng.uniform(-1, 1, len(t))

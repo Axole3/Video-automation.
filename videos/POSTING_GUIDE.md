@@ -1,5 +1,9 @@
 # Posting guide: 3 videos, ready for TikTok, YouTube Shorts and Instagram Reels
 
+> **Sound update:** every video now uses real recorded sound effects (water pours, splashes,
+> bubbles, whooshes, clock ticks), all CC0 from OpenGameArt (see `assets/sfx/CREDITS.md`), and
+> none of them has a silent gap.
+
 All three are 1080x1920 (9:16), H.264 + AAC, under 60 seconds, with original music and sound effects
 synthesized in code, so there are no copyright claims. Key text is kept away from the bottom and
 right edges, where the TikTok and Reels buttons and captions sit.
@@ -12,8 +16,7 @@ signals that most help short videos get shown to more people.
 ## 1. `01_ring_escape.mp4`: "Which ball breaks the most rings?" (42s)
 Four glowing balls bounce inside 13 spinning rings. Whichever ball slips through a gap shatters
 that ring and scores. Every bounce plays the next note of *In the Hall of the Mountain King*
-(public domain). I picked the seed for a close race: the lead changes 4 times and YELLOW beats
-BLUE 6–5 on the final rings.
+(public domain). I picked the seed for a close race: YELLOW beats BLUE 5–4 on the final rings.
 
 - **Why it works:** viewers pick a color early, then stay to see if they were right. The comments
   fill with colors, and "BLUE got robbed" type arguments.

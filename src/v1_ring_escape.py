@@ -260,6 +260,10 @@ def render(seed, out_video, out_audio, out_final):
     note_i = 0
     last_note = -1
     mx.add(0.0, whoosh(0.9, True), 0.35)
+    from common import pad
+    bm = [midi(47), midi(54), midi(59), midi(62)]
+    mx.add(0.0, pad(bm, INTRO + 0.8, vol=0.16), 1.0)
+    mx.add(sim.done_t + 0.2, pad(bm, dur - sim.done_t - 0.2, vol=0.18), 1.0)
     mx.add(INTRO - 0.05, kick(), 0.6)
     for t, kind, data in sim.events:
         if kind == "bounce":

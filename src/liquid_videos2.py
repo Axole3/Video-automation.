@@ -236,7 +236,10 @@ class Scene:
         pass
 
     def audio(self, mx, total):
-        music_bed(mx, self.HOOK, total, vol=0.5, **self.music)
+        music_bed(mx, 0.0, total, vol=0.5, **self.music)
+        import realsfx
+        if realsfx.available():
+            mx.add(0.0, realsfx.loop_to(realsfx.load("bubbles_loop"), total) * 0.10, 1.0)
         mx.add(0, whoosh(0.7), 0.4)
         for k, tp in enumerate(self.taps):
             if tp["end"] and tp["show"]:

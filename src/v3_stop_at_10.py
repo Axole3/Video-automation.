@@ -213,6 +213,7 @@ def render(out_video, out_audio, out_final):
     mx.add(st + RUN / 2, pad([midi(46), midi(53), midi(58)], RUN / 2, vol=0.12), 1.0)
     # outro sting
     ot = st + RUN
+    mx.add(ot - 0.2, pad([midi(60), midi(64), midi(67), midi(72)], OUTRO + 0.2, vol=0.14), 1)
     mx.add(ot - 0.1, whoosh(0.4, False), 0.4)
     for j, n in enumerate([72, 76, 79]):
         mx.add(ot + j * 0.09, pluck(midi(n), 1.0), 0.55)

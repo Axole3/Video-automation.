@@ -204,7 +204,7 @@ def afterimage(out):
     total = render_frames(out, total, draw)
     mx = Mixer(total + 1)
     mx.add(0, whoosh(0.8), 0.4)
-    mx.add(HOOK, pad([midi(57), midi(64), midi(69)], STARE, vol=0.12), 1)
+    mx.add(0.0, pad([midi(57), midi(64), midi(69)], HOOK + STARE, vol=0.12), 1)
     for k in range(int(STARE)):
         mx.add(HOOK + k, tick(), 0.25 + 0.03 * k)
     mx.add(SWITCH - 1.5, riser(1.5), 0.4)
@@ -301,6 +301,7 @@ def stroop(out):
     for i, (t0, label, sub) in enumerate(banners):
         mx.add(t0, whoosh(0.5, seed=i), 0.4)
         mx.add(t0 + 0.05, kick(), 0.5)
+    music_bed(mx, 0, total, bpm=90, vol=0.35, drums=False)
     bpms = [90, 120, 160]
     for ri in range(3):
         rs = [x for x in seq if x[4] == ri]
@@ -686,7 +687,8 @@ def mindread(out):
             k += 0.5
     mx.add(REV, riser(1.6), 0.5)
     mx.add(REV + 1.6, boom(), 0.8)
-    mx.add(REV + 1.6, pad([midi(48), midi(55), midi(60), midi(64)], 6, vol=0.15), 1)
+    mx.add(REV + 1.6, pad([midi(48), midi(55), midi(60), midi(64)], total - REV - 1.6, vol=0.15), 1)
+    mx.add(0.0, pad([midi(57), midi(60), midi(64)], HOOK + 0.4, vol=0.13), 1)
     mx.add(REV + 2.5, bell(midi(84), 1.5), 0.5)
     finish(out, mx, total)
 
@@ -783,7 +785,7 @@ def wyr(out):
 
     total = render_frames(out, total, draw)
     mx = Mixer(total + 1)
-    music_bed(mx, HOOK, total, bpm=112, prog=(48, 55, 57, 53), minor=False, vol=0.6)
+    music_bed(mx, 0, total, bpm=112, prog=(48, 55, 57, 53), minor=False, vol=0.6)
     mx.add(0, whoosh(0.8), 0.4)
     for i in range(len(WYR)):
         t0 = HOOK + i * Q

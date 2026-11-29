@@ -318,7 +318,7 @@ class Plinko:
         return self.end_t is not None and t > self.end_t + 3.8
 
     def audio(self, mx, total):
-        music_bed(mx, self.HOOK, total, bpm=104, vol=0.6)
+        music_bed(mx, 0.0, total, bpm=104, vol=0.6)
         mx.add(0, whoosh(0.7), 0.4)
         mx.add(self.HOOK, pour_sound(self.pour_end - self.HOOK + 0.8, seed=3), 0.4)
         rng = np.random.default_rng(1)
@@ -450,7 +450,7 @@ class Cups:
         return self.end_t is not None and t > self.end_t + 3.8
 
     def audio(self, mx, total):
-        music_bed(mx, self.HOOK, total, bpm=96, prog=(50, 46, 53, 48), vol=0.55)
+        music_bed(mx, 0.0, total, bpm=96, prog=(50, 46, 53, 48), vol=0.55)
         mx.add(0, whoosh(0.7), 0.4)
         mx.add(self.HOOK, pour_sound(self.win_t - self.HOOK + 0.6, seed=9), 0.45)
         mx.add(self.win_t, bell(midi(84), 1.4), 0.6)
