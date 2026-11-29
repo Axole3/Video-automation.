@@ -171,3 +171,38 @@ All of them use real liquid simulation and the usual comment, double-tap, save, 
 29 `Closest guess gets pinned 📌` · 31 `Nobody picks house 1 😭`
 
 **Schedule:** post 2–3 a day. The short ones (27, 31, 32, 33) loop best, so post them at your peak time.
+
+---
+
+# Batch 6: 10 animated sad-twist stories (34–43) 🧸
+
+Short heartbreak stories in a soft 3D clay-toy look, with an English narrator, word-by-word captions,
+speech bubbles, soft piano and a black end card with the twist line. They're inspired by the format
+you sent, but every story, character and scene is original. Pictures are AI-generated (Gemini
+image model) and the voice is ElevenLabs "Terry Davies – Reflective Narrator", both through your
+ElevenLabs account.
+
+| # | File | Length | Twist | Caption |
+|---|------|--------|-------|---------|
+| 34 | `34_story_the_seat.mp4` | 33s | He saved his late wife's seat on the bus | `He saved that seat every day for a reason… 💔` |
+| 35 | `35_story_lunchbox_notes.mp4` | 34s | His dad taught himself to write for the notes | `Read the notes your parents give you. 🥺` |
+| 36 | `36_story_night_janitor.mp4` | 32s | Dad watched every show from the back as the janitor | `He never missed one. 😭` |
+| 37 | `37_story_the_door.mp4` | 28s | The dog kept waiting; it was the new family | `Dogs wait forever. 💔🐶` |
+| 38 | `38_story_best_man.mp4` | 33s | The best man's speech was about the bride | `The most beautiful speech… for the wrong reason 💔` |
+| 39 | `39_story_the_wallet.mp4` | 33s | He returned $400 and got $1 back | `Would you have returned it? 💭` |
+| 40 | `40_story_two_cakes.mp4` | 29s | 14 birthday deliveries; missed his daughter's | `Fourteen happy kids. Just not his own. 💔` |
+| 41 | `41_story_wrong_number.mp4` | 34s | The "stranger" is his daughter (he forgot her face) | `Call your parents today. 📞` |
+| 42 | `42_story_ten_minutes.mp4` | 32s | "Ten more minutes" came back around | `Play with your siblings while you can. 🎲` |
+| 43 | `43_story_voice_notes.mp4` | 27s | 312 voice notes she never played | `Pick up when your mom calls. 💔` |
+
+**Hashtags:** `#sadstory #storytime #animation #emotional #fyp #relatable #heartbreaking`
+(add `#dog` for 37, `#dad` for 35/36/40, `#mom` for 43).
+
+**Pinned comment ideas:** `Which one hit you the hardest? 💔` · `Tag someone you need to call today`
+
+**Note on AI labels:** these are cartoon-style animations, not realistic people, so the AI label is
+less critical than for realistic videos. TikTok still recommends turning on "AI-generated content"
+for AI visuals, and it's the safe choice.
+
+**Schedule:** these perform best in the evening (8–11pm), when people scroll slower and watch longer.
+Post 1–2 a night instead of all at once.
