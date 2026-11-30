@@ -153,6 +153,9 @@ class Char:
         self.chin = 1.0                  # jaw width (handsome = square)
         self.lashes = False
         self.lips = None
+        self.apron = None
+        self.cap = rgb("#6b4a2e")
+        self.flour = False
         self.__dict__.update(kw)
 
 
@@ -219,6 +222,15 @@ def draw_char(c, ch, x, y, s, t, pose=None):
                 c.close_path()
                 clay_fill(c, ch.jacket, sx * bw * 0.4, (torso_top + hip_y) / 2, bh * 0.6)
                 c.new_path()
+        if ch.apron:
+            clay_box(c, -bw * 0.45, torso_top + 70, bw * 0.9, bh - 10, 30, ch.apron)
+            c.set_source_rgba(*dark(ch.apron, 0.3), 0.6)
+            c.set_line_width(6)
+            c.move_to(-bw * 0.42, torso_top + 70)
+            c.line_to(-bw * 0.2, torso_top + 15)
+            c.move_to(bw * 0.42, torso_top + 70)
+            c.line_to(bw * 0.2, torso_top + 15)
+            c.stroke()
         if ch.tie:
             c.new_path()
             c.move_to(-13, torso_top + 18)
@@ -289,6 +301,12 @@ def draw_head(c, ch, hr, t, p):
     clay_fill(c, ch.skin, 0, cy, hr)
     c.new_path()
     sk_d = dark(ch.skin, 0.22)
+    g = cairo.RadialGradient(-hr * 0.25, cy - hr * 0.55, 2, -hr * 0.25, cy - hr * 0.55, hr * 0.45)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0.22)
+    g.add_color_stop_rgba(1, 1, 1, 1, 0)
+    c.set_source(g)
+    c.arc(-hr * 0.25, cy - hr * 0.55, hr * 0.45, 0, 2 * math.pi)
+    c.fill()
     ey = cy - hr * 0.1
     ex = hr * 0.36
     look = p["look"] * 7
@@ -374,19 +392,23 @@ def draw_head(c, ch, hr, t, p):
             c.curve_to(sx * ex, by - 10, sx * (ex - 10), by - 8, sx * (ex - 26), by - tilt * 0.5)
             c.stroke()
     # nose: ONE connected shape (bridge -> bulb), centred between the eyes and mouth
-    nr = 24 * ch.nose
+    nr = 27 * ch.nose
     bend = ch.crooked * 14
-    top_y = ey - 6
-    tip_y = cy + hr * 0.32
+    top_y = ey + 8
+    tip_y = cy + hr * 0.3
     c.new_path()
-    c.move_to(-7, top_y)
-    c.curve_to(-9 + bend * 0.3, top_y + (tip_y - top_y) * 0.5, -nr * 0.9 + bend, tip_y - nr * 0.6,
-               -nr + bend, tip_y)
-    c.curve_to(-nr + bend, tip_y + nr * 0.95, nr + bend, tip_y + nr * 0.95, nr + bend, tip_y)
-    c.curve_to(nr * 0.9 + bend, tip_y - nr * 0.6, 9 + bend * 0.3, top_y + (tip_y - top_y) * 0.5, 7, top_y)
+    c.move_to(-10, top_y)
+    c.curve_to(-14 + bend * 0.3, top_y + (tip_y - top_y) * 0.55, -nr * 1.05 + bend, tip_y - nr * 0.75,
+               -nr * 1.05 + bend, tip_y + nr * 0.1)
+    c.curve_to(-nr * 1.05 + bend, tip_y + nr * 0.95, nr * 1.05 + bend, tip_y + nr * 0.95, nr * 1.05 + bend, tip_y + nr * 0.1)
+    c.curve_to(nr * 1.05 + bend, tip_y - nr * 0.75, 14 + bend * 0.3, top_y + (tip_y - top_y) * 0.55, 10, top_y)
     c.close_path()
     clay_fill(c, mix(ch.skin, ch.nose_col, 0.75), bend, tip_y - nr * 0.2, nr * 1.4)
     c.new_path()
+    c.set_source_rgba(1, 1, 1, 0.35)
+    c.new_path()
+    ellipse_path(c, bend - nr * 0.35, tip_y - nr * 0.2, nr * 0.28, nr * 0.2, -0.4)
+    c.fill()
     for sx in (-1, 1):   # nostrils
         blob(c, bend + sx * nr * 0.42, tip_y + nr * 0.5, nr * 0.16, nr * 0.1, dark(ch.nose_col, 0.5))
     g = cairo.RadialGradient(bend, tip_y + nr * 1.1, 2, bend, tip_y + nr * 1.1, nr * 1.3)
@@ -437,6 +459,11 @@ def draw_head(c, ch, hr, t, p):
             c.move_to(-22, ty + 1)
             c.line_to(22, ty + 1)
             c.stroke()
+    if ch.flour:
+        for fx, fy, r in ((-0.5, 0.35, 16), (0.42, -0.5, 12), (0.55, 0.45, 10)):
+            c.set_source_rgba(1, 1, 1, 0.55)
+            c.arc(fx * hr, cy + fy * hr, r, 0, 2 * math.pi)
+            c.fill()
     # tears
     if mood == "cry":
         k = (t * 0.6) % 1.0
@@ -459,7 +486,7 @@ def draw_head(c, ch, hr, t, p):
         c.new_path()
     elif style == "combover":
         for sx in (-1, 1):
-            blob(c, sx * hr * 0.88, cy - hr * 0.45, hr * 0.2, hr * 0.32, ch.hair)
+            blob(c, sx * hr * 0.86, cy - hr * 0.42, hr * 0.13, hr * 0.22, ch.hair)
         c.set_source_rgba(*ch.hair, 0.95)
         c.set_line_width(7)
         for k in range(4):
@@ -473,6 +500,19 @@ def draw_head(c, ch, hr, t, p):
         c.curve_to(hr * 0.75, top + hr * 0.1, -hr * 0.3, top + hr * 0.5, -hr * 1.05, cy)
         clay_fill(c, ch.hair, 0, top, hr)
         c.new_path()
+    elif style in ("baker", "cap"):
+        if style == "baker":
+            clay_box(c, -hr * 0.85, top - hr * 0.05, hr * 1.7, hr * 0.38, hr * 0.12, rgb("#f7f4ee"))
+            for k, dx in enumerate((-0.45, 0.0, 0.45)):
+                blob(c, dx * hr, top - hr * (0.25 + 0.1 * (k == 1)), hr * 0.42, hr * 0.36, rgb("#fbf9f4"))
+        else:
+            c.new_path()
+            c.move_to(-hr * 0.95, cy - hr * 0.45)
+            c.curve_to(-hr * 0.95, top - hr * 0.3, hr * 0.95, top - hr * 0.3, hr * 0.95, cy - hr * 0.45)
+            c.close_path()
+            clay_fill(c, ch.cap, 0, top, hr)
+            c.new_path()
+            clay_box(c, -hr * 0.2, cy - hr * 0.55, hr * 1.35, hr * 0.16, hr * 0.08, dark(ch.cap, 0.1))
     elif style == "bun":
         blob(c, 0, top - hr * 0.15, hr * 0.38, hr * 0.32, ch.hair)
         c.new_path()
