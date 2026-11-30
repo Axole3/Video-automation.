@@ -143,14 +143,15 @@ def plan(key):
     return segs, voice[:int(end * SR)], end
 
 
-def render(key):
+def render(key, scene_fn=None):
+    """scene_fn(c, scene_no, t_in_shot, shot_len) draws a code-animated scene instead of a picture."""
     ensure_fonts()
     st = STORIES[key]
     segs, voice, TOTAL = plan(key)
     black_at = next(s["start"] for s in segs if s["img"] is None) - 0.35
     imgs = {}
     for s in segs:
-        if s["img"] and s["img"] not in imgs:
+        if s["img"] and s["img"] not in imgs and scene_fn is None:
             png = os.path.join(BD, key, "%d.png" % s["img"])
             if not os.path.exists(png):
                 subprocess.run(["python3", "-c", "from PIL import Image;Image.open('%s').convert('RGB').save('%s')"
@@ -172,7 +173,10 @@ def render(key):
         if t < black_at:
             for s in shots:
                 if s["t0"] <= t < s["t1"]:
-                    draw_scene(c, imgs[s["img"]], (t - s["t0"]) / (s["t1"] - s["t0"]))
+                    if scene_fn:
+                        scene_fn(c, s["img"], t - s["t0"], s["t1"] - s["t0"])
+                    else:
+                        draw_scene(c, imgs[s["img"]], (t - s["t0"]) / (s["t1"] - s["t0"]))
         cur = None
         for k, s in enumerate(segs):
             nxt = segs[k + 1]["start"] if k + 1 < len(segs) else TOTAL + 1
