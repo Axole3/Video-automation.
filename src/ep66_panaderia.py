@@ -25,7 +25,7 @@ LINES = [
     ("Cada mañana, le guardaba el pan más fresco.", 1),
     ("Ella siempre le sonreía.", 2),
     ("Él horneó un pastel con su nombre.", 3),
-    ("Esa mañana, ella entró feliz.", 4),
+    ("Esta mañana, ella entró feliz.", 4),
     ("Le enseñó su anillo de compromiso.", 5),
     ("Con el repartidor guapo.", 6),
     ("Él escondió el pastel.", 7),
