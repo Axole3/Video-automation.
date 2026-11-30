@@ -17,8 +17,9 @@ BAKER = Char(skin=rgb("#efbf9c"), hair_style="baker", hair=rgb("#3d2b20"), shirt
 GIRL = Char(skin=rgb("#f5cdb2"), hair_style="long", hair=rgb("#4a2c1c"), shirt=rgb("#f4efe6"),
             jacket=rgb("#c8323a"), pants=rgb("#2a2a33"), nose=0.8, lashes=True, lips=rgb("#c2414e"),
             width=0.85, height=1.05, head=0.95, chin=0.85)
-HUNK = Char(skin=rgb("#d9a57f"), hair_style="cap", hair=rgb("#2b1d14"), cap=rgb("#7a5534"),
-            shirt=rgb("#9a7550"), pants=rgb("#5d4630"), nose=0.85, width=1.0, height=1.25, head=0.95, chin=1.35)
+HUNK = Char(skin=rgb("#eab995"), hair_style="quiff", hair=rgb("#2a1a12"), shirt=rgb("#f7f5f0"),
+            jacket=rgb("#2f5d9a"), pants=rgb("#2b3244"), nose=0.72, width=1.05, height=1.25, head=0.84, chin=1.45,
+            legs=1.9, vshape=True)
 
 LINES = [
     ("Cada mañana, le guardaba el pan más fresco.", 1),
@@ -232,7 +233,7 @@ def scene(c, n, ts, dur):
     elif n == 6:    # with the handsome delivery guy
         camera(c, prog, z=0.03)
         street_set(c, ts)
-        draw_char(c, HUNK, 690, 1720, 1.05, ts, dict(mood="smile", look=-0.5, arm_l=0.9, blink_seed=5))
+        draw_char(c, HUNK, 700, 1730, 1.08, ts, dict(mood="grin", look=-0.5, arm_l=0.9, blink_seed=5))
         draw_char(c, GIRL, 430, 1730, 1.0, ts, dict(mood="laugh", look=0.6, lean=0.08, arm_r=1.0, blink_seed=6))
     elif n == 7:    # he hid the cake
         camera(c, prog, z=0.05)

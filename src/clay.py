@@ -156,6 +156,8 @@ class Char:
         self.apron = None
         self.cap = rgb("#6b4a2e")
         self.flour = False
+        self.legs = 1.0
+        self.vshape = False
         self.__dict__.update(kw)
 
 
@@ -178,7 +180,7 @@ def draw_char(c, ch, x, y, s, t, pose=None):
     bh = 260 * ch.height
     # shadow
     soft_shadow(c, 0, 0, bw * 1.1, 30, 0.45)
-    hip_y = -170 if not p["sit"] else -150
+    hip_y = (-170 if not p["sit"] else -150) * ch.legs
     # legs
     if not p["sit"]:
         for sx in (-1, 1):
@@ -211,14 +213,27 @@ def draw_char(c, ch, x, y, s, t, pose=None):
         clay_fill(c, ch.dress, 0, (torso_top + hip_y) / 2, bh * 0.7)
         c.new_path()
     else:
-        clay_box(c, -bw * 0.62, torso_top, bw * 1.24, bh + 25, bw * 0.55, ch.shirt)
+        if ch.vshape:   # broad shoulders tapering to a slim waist
+            c.new_path()
+            c.move_to(-bw * 0.78, torso_top + 30)
+            c.curve_to(-bw * 0.8, torso_top - 5, bw * 0.8, torso_top - 5, bw * 0.78, torso_top + 30)
+            c.curve_to(bw * 0.7, torso_top + bh * 0.5, bw * 0.45, hip_y - 20, bw * 0.42, hip_y + 20)
+            c.line_to(-bw * 0.42, hip_y + 20)
+            c.curve_to(-bw * 0.45, hip_y - 20, -bw * 0.7, torso_top + bh * 0.5, -bw * 0.78, torso_top + 30)
+            c.close_path()
+            clay_fill(c, ch.shirt, 0, (torso_top + hip_y) / 2, bh * 0.7)
+            c.new_path()
+        else:
+            clay_box(c, -bw * 0.62, torso_top, bw * 1.24, bh + 25, bw * 0.55, ch.shirt)
         if ch.jacket:
             for sx in (-1, 1):
                 c.new_path()
                 c.move_to(sx * bw * 0.1, torso_top + 10)
-                c.line_to(sx * bw * 0.62, torso_top + 40)
-                c.line_to(sx * bw * 0.62, hip_y + 20)
-                c.line_to(sx * bw * 0.18, hip_y + 20)
+                sw = 0.8 if ch.vshape else 0.62
+                ww = 0.44 if ch.vshape else 0.62
+                c.line_to(sx * bw * sw, torso_top + 30)
+                c.line_to(sx * bw * ww, hip_y + 20)
+                c.line_to(sx * bw * 0.16, hip_y + 20)
                 c.close_path()
                 clay_fill(c, ch.jacket, sx * bw * 0.4, (torso_top + hip_y) / 2, bh * 0.6)
                 c.new_path()
@@ -255,7 +270,7 @@ def draw_char(c, ch, x, y, s, t, pose=None):
     hands = {}
     for side, key in ((-1, "arm_l"), (1, "arm_r")):
         a = p[key]
-        sx = side * bw * 0.6
+        sx = side * bw * (0.76 if ch.vshape else 0.6)
         L = 175 * ch.height ** 0.5
         ex = sx + side * math.sin(a) * L * 0.95
         ey = sh_y + math.cos(a) * L
@@ -423,7 +438,17 @@ def draw_head(c, ch, hr, t, p):
     talk = p["talk"] and (math.sin(t * 14) > 0)
     w = {"smile": 44, "shy": 30, "laugh": 50, "polite": 34, "nervous": 34}.get(mood, 28)
     c.set_line_cap(cairo.LINE_CAP_ROUND)
-    if mood in ("laugh",) or talk:
+    if mood == "grin":
+        c.new_path()
+        c.move_to(-48, my - 8)
+        c.curve_to(-26, my + 34, 26, my + 34, 48, my - 8)
+        c.curve_to(20, my - 2, -20, my - 2, -48, my - 8)
+        c.set_source_rgb(0.97, 0.96, 0.93)
+        c.fill_preserve()
+        c.set_source_rgb(*dark(lip, 0.3))
+        c.set_line_width(5)
+        c.stroke()
+    elif mood in ("laugh",) or talk:
         c.new_path()
         c.move_to(-w, my - 4)
         c.curve_to(-w * 0.5, my + 44, w * 0.5, my + 44, w, my - 4)
@@ -500,6 +525,21 @@ def draw_head(c, ch, hr, t, p):
         c.curve_to(hr * 0.75, top + hr * 0.1, -hr * 0.3, top + hr * 0.5, -hr * 1.05, cy)
         clay_fill(c, ch.hair, 0, top, hr)
         c.new_path()
+    elif style == "quiff":
+        c.new_path()
+        c.move_to(-hr * 0.98, cy - hr * 0.3)
+        c.curve_to(-hr * 1.05, top - hr * 0.2, -hr * 0.2, top - hr * 0.55, hr * 0.55, top - hr * 0.45)
+        c.curve_to(hr * 1.15, top - hr * 0.3, hr * 1.05, cy - hr * 0.55, hr * 0.98, cy - hr * 0.3)
+        c.curve_to(hr * 0.6, top + hr * 0.08, -hr * 0.3, top + hr * 0.3, -hr * 0.98, cy - hr * 0.3)
+        c.close_path()
+        clay_fill(c, ch.hair, 0, top - hr * 0.2, hr * 1.1)
+        c.new_path()
+        c.set_source_rgba(*light(ch.hair, 0.35), 0.6)
+        c.set_line_width(6)
+        for k in range(3):
+            c.move_to(-hr * 0.5 + k * 30, top + 10)
+            c.curve_to(-hr * 0.1 + k * 30, top - hr * 0.3, hr * 0.3 + k * 25, top - hr * 0.38, hr * 0.6 + k * 15, top - hr * 0.3)
+            c.stroke()
     elif style in ("baker", "cap"):
         if style == "baker":
             clay_box(c, -hr * 0.85, top - hr * 0.05, hr * 1.7, hr * 0.38, hr * 0.12, rgb("#f7f4ee"))
