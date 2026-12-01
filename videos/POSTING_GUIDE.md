@@ -302,3 +302,28 @@ What's improved over batch 8:
 | 89 | 89_el_vecino.mp4 | ES | hombre | `Un ángel. Pero no el suyo. 👼` |
 | 90 | 90_la_cita.mp4 | ES | mujer | `Lo físico no importaba… hasta que lo vio 💔` |
 | 91 | 91_el_ultimo_baile.mp4 | ES | hombre | `La canción era suya. El baile no. 💃` |
+
+---
+
+## Night series: 10 Spanish stories (101–110), in the style of the reference video
+
+- **Visuals:** drawn entirely with code. Moody blue night sets, phone screens (chats, "Visto", lock screens, stories, calls), party windows seen from outside, a mirror close-up, rainy streets and hallways.
+- **Characters:** the same as in "La Panadería".
+- **Captions:** white, word by word.
+- **Voice:** voice A, the free designed voice.
+- **Sound:** no music. There are quiet sound effects only (phone buzzes, message pops, footsteps, rain), so add your own music.
+
+| # | File | Caption |
+|---|------|---------|
+| 101 | 101_visto.mp4 | `Nunca le mintió con la mirada… solo con mensajes 💔` |
+| 102 | 102_la_historia.mp4 | `Ninguna foto cambia lo que ella ve 📸` |
+| 103 | 103_el_cumpleanos.mp4 | `Celebró su día… sin él 🎂` |
+| 104 | 104_la_ventana.mp4 | `Él dejó de mirar por la ventana 🪟` |
+| 105 | 105_la_parada.mp4 | `Le dio refugio. Otro le dio amor ☔` |
+| 106 | 106_la_llamada.mp4 | `Siempre fue su refugio. Nunca su elección 📞` |
+| 107 | 107_la_boda.mp4 | `Lo que no dijo… se casó con otro 💍` |
+| 108 | 108_el_regalo.mp4 | `Le dio su corazón. Ella eligió otro 🎁` |
+| 109 | 109_en_linea.mp4 | `En línea para todos… menos para él 📱` |
+| 110 | 110_la_fiesta_de_graduacion.mp4 | `Algunos solo miran el baile desde afuera 💃` |
+
+**Hashtags:** `#historiastristes #storytime #animacion #parati #desamor #fyp`
