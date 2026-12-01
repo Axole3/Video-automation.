@@ -1,0 +1,121 @@
+"""Build the 10 night-series videos: pick the best voice-A take per line, sync, render.
+usage: python3 night_render.py voices|render|all [id ...]"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+import difflib
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from night_stories import STORIES  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = os.path.join(ROOT, "build", "night")
+POL = ("highpass=f=80,equalizer=f=220:t=q:w=1:g=2,highshelf=f=7000:g=-3,"
+       "acompressor=threshold=-22dB:ratio=2:attack=15:release=250")
+
+
+def norm(s):
+    s = "".join(ch for ch in s if ord(ch) < 0x2000)
+    return re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore").decode())
+
+
+def pcm(f, dt=np.float32, fmt="f32le"):
+    return np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-f", fmt, "-ac", "1", "-ar",
+                                         "16000", "-"], capture_output=True).stdout, dt)
+
+
+def sel(ids):
+    return [s for s in STORIES if not ids or str(s["id"]) in ids]
+
+
+def voices(ids):
+    import pyworld as pw
+    from faster_whisper import WhisperModel
+    wm = WhisperModel("small", device="cpu", compute_type="int8")
+
+    def tr(f):
+        segs, _ = wm.transcribe(pcm(f), word_timestamps=True, language="es")
+        return [(x.start, x.end, x.word.strip()) for sg in segs for x in sg.words]
+
+    for s in sel(ids):
+        d = os.path.join(OUT, str(s["id"]))
+        words = {}
+        for i, (text, _) in enumerate(s["lines"], 1):
+            nw = len(text.split())
+            cands = []
+            for f in sorted(glob.glob(os.path.join(d, "takes", "L%02d_*.wav" % i))):
+                ws = tr(f)
+                r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
+                x = pcm(f, np.float64, "f64le").copy()
+                f0, _ = pw.dio(x, 16000)
+                v = f0[f0 > 0]
+                fm = float(np.median(v)) if len(v) else 190
+                cands.append(((r > 0.93) * 10 + r - (f0 > 0).mean() * 0.5 - abs(fm - 195) / 200, f, ws, r))
+            if not cands:
+                raise SystemExit("missing takes for %s line %d" % (s["id"], i))
+            _, f, ws, r = max(cands)
+            dur = len(pcm(f)) / 16000
+            a = max(0, ws[0][0] - 0.3) if ws else 0
+            last = ws[min(nw, len(ws)) - 1] if ws else None          # cut stray sounds after the last word
+            b = min(dur, last[1] + 0.6) if last else dur
+            out = os.path.join(d, "L%02d.mp3" % i)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
+                            "atrim=%.2f:%.2f,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=%.2f:d=0.3,"
+                            % (a, b, max(0, b - a - 0.3)) + POL, "-b:a", "192k", out], check=True)
+            w2 = tr(out)
+            words["L%02d.mp3" % i] = w2[:nw] if len(w2) >= nw else w2
+            print(s["id"], i, "r=%.2f" % r, " ".join(x[2] for x in w2), flush=True)
+        json.dump(words, open(os.path.join(d, "words.json"), "w"))
+
+
+def auto_sfx(lines):
+    sfx, rain = [], False
+    for k, (text, sp) in enumerate(lines):
+        if not sp:
+            continue
+        t = sp["t"]
+        if t == "chat":
+            sfx += [(k, 0.25, "pop", 0.10), (k, 0.9, "pop", 0.08)]
+        elif t == "lock":
+            sfx += [(k, 0.05 + 0.09 * j, "tick", 0.12) for j in range(6)]
+        elif t == "call":
+            sfx += [(k, 0.2, "ding_1", 0.10), (k, 1.4, "ding_1", 0.08)]
+        elif t in ("street", "hall") and sp.get("walk"):
+            sfx += [(k, 0.1 + 0.45 * j, "footstep_0%d" % (1 + j % 2), 0.16) for j in range(5)]
+        elif t == "window" and sp.get("closed"):
+            sfx += [(k, 0.3, "swish_3", 0.08)]
+        elif t == "gift" or t == "letter":
+            sfx += [(k, 0.3, "swish_2", 0.07)]
+        if sp.get("rain"):
+            rain = True
+    return sfx, ("rain_loop" if rain else "bus_interior", 0, len(lines) - 1, 0.07 if rain else 0.035)
+
+
+def render(ids):
+    import shorts_batch as sb
+    from night_kit import draw_spec, caption_plain
+    sb.BD = OUT
+    for s in sel(ids):
+        specs = {k + 1: sp for k, (text, sp) in enumerate(s["lines"]) if sp}
+        lines = [(text, (k + 1) if sp else None, set()) for k, (text, sp) in enumerate(s["lines"])]
+        sfx, amb = auto_sfx(s["lines"])
+        sb.STORIES[str(s["id"])] = dict(out="%d_%s.mp4" % (s["id"], s["slug"]), lines=lines, sfx=sfx, amb=amb,
+                                        caption_fn=caption_plain)
+
+        def scene(c, n, ts, dur, specs=specs):
+            draw_spec(c, specs[n], ts, ts / max(dur, 0.01))
+        sb.render(str(s["id"]), scene_fn=scene)
+
+
+if __name__ == "__main__":
+    what, ids = sys.argv[1], sys.argv[2:]
+    if what in ("voices", "all"):
+        voices(ids)
+    if what in ("render", "all"):
+        render(ids)

@@ -183,8 +183,11 @@ def render(key, scene_fn=None):
             if s["start"] - 0.05 <= t < min(nxt, s["placed"][-1][1] + 1.2):
                 cur = s
         if cur:
-            y = H / 2 if cur["img"] is None else 1330
-            draw_caption(c, cur["placed"], t, cur["hl"], y)
+            if st.get("caption_fn"):
+                st["caption_fn"](c, cur["placed"], t, cur["img"] is None)
+            else:
+                y = H / 2 if cur["img"] is None else 1330
+                draw_caption(c, cur["placed"], t, cur["hl"], y)
         vw.write()
     vw.close()
 
