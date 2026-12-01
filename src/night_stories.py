@@ -95,7 +95,7 @@ STORIES = [
     dict(id=109, slug="en_linea", lines=[
         ("Ella estaba en línea.", dict(t="chat", msgs=[("me", "hola 👋")], status="en línea")),
         ("Él escribió, borró, y volvió a escribir.", dict(t="chat", msgs=[("me", "hola 👋")], status="en línea", typing=True)),
-        ("¿Quieres ver una película?", dict(t="chat", msgs=[("me", "hola 👋"), ("me", "¿quieres ver una película? 🎬")], status="en línea")),
+        ("Le preguntó si quería ver una película.", dict(t="chat", msgs=[("me", "hola 👋"), ("me", "¿quieres ver una película? 🎬")], status="en línea")),
         ("Ella dejó de estar en línea.", dict(t="chat", msgs=[("me", "hola 👋"), ("me", "¿quieres ver una película? 🎬")], status="últ. vez hace 1 min")),
         ("Él esperó toda la noche.", dict(t="room", pose="phone", dark=True, clock=True)),
         ("A las dos, una historia nueva.", dict(t="story", photo=True)),
