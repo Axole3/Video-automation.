@@ -247,19 +247,33 @@ def scene(c, n, ts, dur):
     finish(c, warm=(1.0, 0.82, 0.55) if n != 7 else (0.7, 0.72, 0.9))
 
 
-def main():
+LINES_EN = [
+    ("Every morning, he saved her the freshest bread.", 1),
+    ("She always smiled at him.", 2),
+    ("He baked a cake with her name on it.", 3),
+    ("This morning, she walked in happy.", 4),
+    ("She showed him her engagement ring.", 5),
+    ("From the handsome delivery guy.", 6),
+    ("He hid the cake.", 7),
+    ("He gave her everything... except what she wanted to see.", None),
+]
+
+
+def main(lang="es"):
+    key, out, src = ("ep66", "66_la_panaderia_v2.mp4", LINES) if lang == "es" else \
+        ("ep66en", "66_the_baker_en.mp4", LINES_EN)
     lines = []
-    for text, img in LINES:
+    for text, img in src:
         wl = text.split()
         hl = {wl[-1], max(wl, key=lambda w: len(w.strip(".,!?¿¡\"")))}
         lines.append((text, img, hl))
     sb.BD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build")
-    sb.STORIES["ep66"] = dict(
-        out="66_la_panaderia_v2.mp4", lines=lines,
+    sb.STORIES[key] = dict(
+        out=out, lines=lines,
         sfx=[(0, 0.4, "tick", 0.06), (2, 0.3, "pop", 0.06), (3, 0.0, "ding_1", 0.12), (3, 0.3, "footstep_01", 0.16),
              (3, 0.7, "footstep_02", 0.14), (4, 0.2, "ding_3", 0.08), (6, 0.3, "hit_03", 0.10)],
         amb=("bus_interior", 0, 7, 0.035))
-    sb.render("ep66", scene_fn=scene)
+    sb.render(key, scene_fn=scene)
 
 
 if __name__ == "__main__":
@@ -277,4 +291,4 @@ if __name__ == "__main__":
             o.paste(im, (216 * k, 0))
         o.save(sys.argv[2])
     else:
-        main()
+        main(sys.argv[1] if len(sys.argv) > 1 else "es")
