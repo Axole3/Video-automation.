@@ -50,17 +50,31 @@ def voices(ids):
         for i, (text, _) in enumerate(s["lines"], 1):
             nw = len(text.split())
             cands = []
-            pick = os.path.join(d, "clone", "pick%02d.json" % i)   # one-voice clone takes win when present
-            files = [json.load(open(pick))["pick"]] if os.path.exists(pick) else \
-                sorted(glob.glob(os.path.join(d, "takes", "L%02d_*.wav" % i)))
-            for f in files:
-                ws = tr(f)
-                r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
-                x = pcm(f, np.float64, "f64le").copy()
-                f0, _ = pw.dio(x, 16000)
-                v = f0[f0 > 0]
-                fm = float(np.median(v)) if len(v) else 190
-                cands.append(((r > 0.93) * 10 + r - (f0 > 0).mean() * 0.5 - abs(fm - 195) / 200, f, ws, r))
+            clone = sorted(glob.glob(os.path.join(d, "clone", "L%02d_*.wav" % i)))
+            if WHISPER_ONLY and clone:
+                # judge every one-voice take AFTER it is turned into a whisper: keep the clearest one
+                import soundfile as sf
+                from whisper3 import whisper, load, SR as WSR
+                for k, f in enumerate(clone):
+                    ws = tr(f)
+                    r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
+                    wf = os.path.join(d, "clone", "W%02d_%d.wav" % (i, k))
+                    if not os.path.exists(wf):
+                        sf.write(wf, whisper(load(f)), WSR)
+                    rw = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in tr(wf))), norm(text)).ratio()
+                    cands.append((2 * rw + r, wf, ws, r))
+            else:
+                pick = os.path.join(d, "clone", "pick%02d.json" % i)
+                files = [json.load(open(pick))["pick"]] if os.path.exists(pick) else \
+                    sorted(glob.glob(os.path.join(d, "takes", "L%02d_*.wav" % i)))
+                for f in files:
+                    ws = tr(f)
+                    r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
+                    x = pcm(f, np.float64, "f64le").copy()
+                    f0, _ = pw.dio(x, 16000)
+                    v = f0[f0 > 0]
+                    fm = float(np.median(v)) if len(v) else 190
+                    cands.append(((r > 0.93) * 10 + r - (f0 > 0).mean() * 0.5 - abs(fm - 195) / 200, f, ws, r))
             if not cands:
                 raise SystemExit("missing takes for %s line %d" % (s["id"], i))
             _, f, ws, r = max(cands)
@@ -69,12 +83,6 @@ def voices(ids):
             last = ws[min(nw, len(ws)) - 1] if ws else None          # cut stray sounds after the last word
             b = min(dur, last[1] + 0.6) if last else dur
             out = os.path.join(d, "L%02d.mp3" % i)
-            if WHISPER_ONLY:                                     # swap every voiced sound for breath
-                import soundfile as sf
-                from whisper3 import whisper, load, SR as WSR
-                wf = os.path.join(d, "L%02d_whisper.wav" % i)
-                sf.write(wf, whisper(load(f)), WSR)
-                f = wf
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
                             "atrim=%.2f:%.2f,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=%.2f:d=0.3,"
                             % (a, b, max(0, b - a - 0.3)) + POL, "-b:a", "192k", out], check=True)
