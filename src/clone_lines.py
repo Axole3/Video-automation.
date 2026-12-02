@@ -1,6 +1,7 @@
 """One voice for a whole video: clone the voice-A anchor with Chatterbox multilingual for every line.
 Writes build/night/<id>/clone/L##_k.wav takes and pick##.json (best take by accuracy + similarity).
-usage: python3 clone_lines.py <id> [takes=3] [anchor.wav] [exaggeration=0.7] [cfg=0.3]"""
+Default voice is "3a": the natural voice-A whisper sample as anchor, exaggeration 0.6, cfg 0.35.
+usage: python3 clone_lines.py <id> [takes=3] [anchor] [exaggeration=0.6] [cfg=0.35]"""
 import difflib
 import json
 import os
@@ -11,7 +12,7 @@ import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from night_stories import STORIES  # noqa: E402
-from night_render import OUT, norm, pcm  # noqa: E402
+from night_render import OUT, ROOT, norm, pcm  # noqa: E402
 
 S = "/tmp/claude-0/-home-user-Video-automation-/7d8942a4-75d0-534f-a6fb-f929c84d473f/scratchpad"
 
@@ -19,9 +20,9 @@ S = "/tmp/claude-0/-home-user-Video-automation-/7d8942a4-75d0-534f-a6fb-f929c84d
 def main():
     sid = int(sys.argv[1])
     takes = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    anchor = sys.argv[3] if len(sys.argv) > 3 else os.path.join(S, "anchorA.wav")
-    exa = float(sys.argv[4]) if len(sys.argv) > 4 else 0.7
-    cfg = float(sys.argv[5]) if len(sys.argv) > 5 else 0.3
+    anchor = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "voice_samples", "A3_susurro_completo.mp3")
+    exa = float(sys.argv[4]) if len(sys.argv) > 4 else 0.6
+    cfg = float(sys.argv[5]) if len(sys.argv) > 5 else 0.35
     import torch
     import librosa
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -29,7 +30,7 @@ def main():
     torch.manual_seed(0)
     tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     wm = WhisperModel("small", device="cpu", compute_type="int8")
-    ref = os.path.join(S, "anchorA.wav")                     # identity is always judged vs the original anchor
+    ref = anchor                                             # every line is judged against the same anchor
 
     def emb(path):
         w, _ = librosa.load(path, sr=16000)
@@ -53,7 +54,7 @@ def main():
             print(sid, i, k, "r=%.2f sim=%.2f" % (r, sim), said.strip(), flush=True)
             if best is None or score > best[0]:
                 best = (score, f, r, sim)
-            if r > 0.97 and sim > 0.84:
+            if r > 0.97 and sim > 0.8:
                 break
         json.dump(dict(pick=best[1], r=best[2], sim=best[3]), open(os.path.join(d, "pick%02d.json" % i), "w"))
 

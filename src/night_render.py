@@ -49,7 +49,10 @@ def voices(ids):
         for i, (text, _) in enumerate(s["lines"], 1):
             nw = len(text.split())
             cands = []
-            for f in sorted(glob.glob(os.path.join(d, "takes", "L%02d_*.wav" % i))):
+            pick = os.path.join(d, "clone", "pick%02d.json" % i)   # one-voice clone takes win when present
+            files = [json.load(open(pick))["pick"]] if os.path.exists(pick) else \
+                sorted(glob.glob(os.path.join(d, "takes", "L%02d_*.wav" % i)))
+            for f in files:
                 ws = tr(f)
                 r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
                 x = pcm(f, np.float64, "f64le").copy()
