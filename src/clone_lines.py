@@ -55,7 +55,7 @@ def main():
             x, _ = librosa.load(f, sr=16000)
             f0, _ = pw.dio(x.astype(np.float64), 16000)
             vo = float((f0 > 0).mean())                      # voiced share: lower = more whispered
-            score = (r > 0.93) * 10 + r + sim - 2 * vo
+            score = (r > 0.97) * 10 + (r > 0.93) * 10 + r + sim - 2 * vo   # right words first
             print(sid, i, k, "r=%.2f sim=%.2f voiced=%.2f" % (r, sim, vo), said.strip(), flush=True)
             if best is None or score > best[0]:
                 best = (score, f, r, sim)
