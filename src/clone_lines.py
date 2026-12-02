@@ -1,0 +1,62 @@
+"""One voice for a whole video: clone the voice-A anchor with Chatterbox multilingual for every line.
+Writes build/night/<id>/clone/L##_k.wav takes and pick##.json (best take by accuracy + similarity).
+usage: python3 clone_lines.py <id> [takes=3] [anchor.wav] [exaggeration=0.7] [cfg=0.3]"""
+import difflib
+import json
+import os
+import sys
+
+import numpy as np
+import soundfile as sf
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from night_stories import STORIES  # noqa: E402
+from night_render import OUT, norm, pcm  # noqa: E402
+
+S = "/tmp/claude-0/-home-user-Video-automation-/7d8942a4-75d0-534f-a6fb-f929c84d473f/scratchpad"
+
+
+def main():
+    sid = int(sys.argv[1])
+    takes = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+    anchor = sys.argv[3] if len(sys.argv) > 3 else os.path.join(S, "anchorA.wav")
+    exa = float(sys.argv[4]) if len(sys.argv) > 4 else 0.7
+    cfg = float(sys.argv[5]) if len(sys.argv) > 5 else 0.3
+    import torch
+    import librosa
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    from faster_whisper import WhisperModel
+    torch.manual_seed(0)
+    tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    wm = WhisperModel("small", device="cpu", compute_type="int8")
+    ref = os.path.join(S, "anchorA.wav")                     # identity is always judged vs the original anchor
+
+    def emb(path):
+        w, _ = librosa.load(path, sr=16000)
+        e = tts.ve.embeds_from_wavs([w], sample_rate=16000)[0]
+        return e / np.linalg.norm(e)
+    e_ref = emb(ref)
+    st = [s for s in STORIES if s["id"] == sid][0]
+    d = os.path.join(OUT, str(sid), "clone")
+    os.makedirs(d, exist_ok=True)
+    for i, (text, _) in enumerate(st["lines"], 1):
+        best = None
+        for k in range(takes):
+            f = os.path.join(d, "L%02d_%d.wav" % (i, k))
+            w = tts.generate(text, language_id="es", audio_prompt_path=anchor, exaggeration=exa, cfg_weight=cfg)
+            sf.write(f, w.squeeze(0).numpy(), tts.sr)
+            segs, _ = wm.transcribe(pcm(f), language="es")
+            said = " ".join(sg.text for sg in segs)
+            r = difflib.SequenceMatcher(None, norm(said), norm(text)).ratio()
+            sim = float(np.dot(emb(f), e_ref))
+            score = (r > 0.93) * 10 + r + sim
+            print(sid, i, k, "r=%.2f sim=%.2f" % (r, sim), said.strip(), flush=True)
+            if best is None or score > best[0]:
+                best = (score, f, r, sim)
+            if r > 0.97 and sim > 0.84:
+                break
+        json.dump(dict(pick=best[1], r=best[2], sim=best[3]), open(os.path.join(d, "pick%02d.json" % i), "w"))
+
+
+if __name__ == "__main__":
+    main()
