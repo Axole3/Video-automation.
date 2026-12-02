@@ -72,7 +72,7 @@ STORIES = [
     ]),
     dict(id=107, slug="la_boda", lines=[
         ("Le llegó la invitación a la boda.", dict(t="letter")),
-        ("Era de ella.", dict(t="letter", open=True)),
+        ("La invitación era de ella.", dict(t="letter", open=True)),
         ("Él la quiso desde la escuela.", dict(t="room", pose="sad")),
         ("Nunca se atrevió a decírselo.", dict(t="mirror")),
         ("En la boda, ella brillaba.", dict(t="window", place="wedding", mood="smile")),

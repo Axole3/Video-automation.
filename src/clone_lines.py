@@ -42,9 +42,13 @@ def main():
     st = [s for s in STORIES if s["id"] == sid][0]
     d = os.path.join(OUT, str(sid), "clone")
     os.makedirs(d, exist_ok=True)
+    only = [int(x) for x in os.environ.get("LINES", "").split(",") if x]   # LINES=2,8 adds extra takes
     for i, (text, _) in enumerate(st["lines"], 1):
+        if only and i not in only:
+            continue
         best = None
-        for k in range(takes):
+        k0 = len([1 for x in os.listdir(d) if x.startswith("L%02d_" % i)]) if only else 0
+        for k in range(k0, k0 + takes):
             f = os.path.join(d, "L%02d_%d.wav" % (i, k))
             w = tts.generate(text, language_id="es", audio_prompt_path=anchor, exaggeration=exa, cfg_weight=cfg)
             sf.write(f, w.squeeze(0).numpy(), tts.sr)
@@ -59,7 +63,7 @@ def main():
             print(sid, i, k, "r=%.2f sim=%.2f voiced=%.2f" % (r, sim, vo), said.strip(), flush=True)
             if best is None or score > best[0]:
                 best = (score, f, r, sim)
-            if r > 0.97 and sim > 0.8 and vo < 0.45:
+            if r > 0.97 and sim > 0.8 and vo < 0.45 and not only:
                 break
         json.dump(dict(pick=best[1], r=best[2], sim=best[3]), open(os.path.join(d, "pick%02d.json" % i), "w"))
 
