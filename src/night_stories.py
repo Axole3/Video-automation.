@@ -43,7 +43,7 @@ STORIES = [
         ("Él le escribió una carta. Tres páginas.", dict(t="room", pose="write")),
         ("Se la dejó en la puerta.", dict(t="hall", walk=True)),
         ("Esa noche, ella la leyó...", dict(t="window", place="home", mood="read")),
-        ("y se rió.", dict(t="window", place="home", mood="laugh")),
+        ("y se rió de él.", dict(t="window", place="home", mood="laugh")),
         ("Luego llegó él. El de siempre en sus fotos.", dict(t="window", place="home", mood="laugh", couple=True)),
         ("Ella cerró la cortina.", dict(t="window", place="home", closed=True)),
         ("Él dejó de mirar por la ventana.", None),
