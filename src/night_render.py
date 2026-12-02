@@ -18,6 +18,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "build", "night")
 POL = ("highpass=f=80,equalizer=f=220:t=q:w=1:g=2,highshelf=f=7000:g=-3,"
        "acompressor=threshold=-22dB:ratio=2:attack=15:release=250")
+WHISPER_ONLY = os.environ.get("WHISPER_ONLY", "1") == "1"   # the user wants whispers only
 
 
 def norm(s):
@@ -68,6 +69,12 @@ def voices(ids):
             last = ws[min(nw, len(ws)) - 1] if ws else None          # cut stray sounds after the last word
             b = min(dur, last[1] + 0.6) if last else dur
             out = os.path.join(d, "L%02d.mp3" % i)
+            if WHISPER_ONLY:                                     # swap every voiced sound for breath
+                import soundfile as sf
+                from whisper3 import whisper, load, SR as WSR
+                wf = os.path.join(d, "L%02d_whisper.wav" % i)
+                sf.write(wf, whisper(load(f)), WSR)
+                f = wf
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
                             "atrim=%.2f:%.2f,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=%.2f:d=0.3,"
                             % (a, b, max(0, b - a - 0.3)) + POL, "-b:a", "192k", out], check=True)
