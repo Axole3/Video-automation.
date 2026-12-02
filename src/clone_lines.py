@@ -1,7 +1,8 @@
 """One voice for a whole video: clone the voice-A anchor with Chatterbox multilingual for every line.
 Writes build/night/<id>/clone/L##_k.wav takes and pick##.json (best take by accuracy + similarity).
-Default voice is "3a": the natural voice-A whisper sample as anchor, exaggeration 0.6, cfg 0.35.
-usage: python3 clone_lines.py <id> [takes=3] [anchor] [exaggeration=0.6] [cfg=0.35]"""
+Default voice is young "A": a younger, sadder whispering anchor, exaggeration 0.6, cfg 0.35. Takes that
+are more whispered (less voiced) win, so no line comes out talking loud.
+usage: python3 clone_lines.py <id> [takes=4] [anchor] [exaggeration=0.6] [cfg=0.35]"""
 import difflib
 import json
 import os
@@ -19,12 +20,13 @@ S = "/tmp/claude-0/-home-user-Video-automation-/7d8942a4-75d0-534f-a6fb-f929c84d
 
 def main():
     sid = int(sys.argv[1])
-    takes = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    anchor = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "voice_samples", "A3_susurro_completo.mp3")
+    takes = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    anchor = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "voice_samples", "young", "anchor_A.wav")
     exa = float(sys.argv[4]) if len(sys.argv) > 4 else 0.6
     cfg = float(sys.argv[5]) if len(sys.argv) > 5 else 0.35
     import torch
     import librosa
+    import pyworld as pw
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
     torch.manual_seed(0)
@@ -50,11 +52,14 @@ def main():
             said = " ".join(sg.text for sg in segs)
             r = difflib.SequenceMatcher(None, norm(said), norm(text)).ratio()
             sim = float(np.dot(emb(f), e_ref))
-            score = (r > 0.93) * 10 + r + sim
-            print(sid, i, k, "r=%.2f sim=%.2f" % (r, sim), said.strip(), flush=True)
+            x, _ = librosa.load(f, sr=16000)
+            f0, _ = pw.dio(x.astype(np.float64), 16000)
+            vo = float((f0 > 0).mean())                      # voiced share: lower = more whispered
+            score = (r > 0.93) * 10 + r + sim - 2 * vo
+            print(sid, i, k, "r=%.2f sim=%.2f voiced=%.2f" % (r, sim, vo), said.strip(), flush=True)
             if best is None or score > best[0]:
                 best = (score, f, r, sim)
-            if r > 0.97 and sim > 0.8:
+            if r > 0.97 and sim > 0.8 and vo < 0.45:
                 break
         json.dump(dict(pick=best[1], r=best[2], sim=best[3]), open(os.path.join(d, "pick%02d.json" % i), "w"))
 
