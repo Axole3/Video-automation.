@@ -55,7 +55,7 @@ STORIES = [
         ("Caminó a casa empapado. Sonriendo.", dict(t="street", rain=True, walk=True, away=True)),
         ("Al día siguiente, la buscó para saludarla.", dict(t="street", man=True)),
         ("Ella pasó con su paraguas...", dict(t="street", rain=True, woman=True, umbrella=True)),
-        ("abrazada a otro.", dict(t="street", rain=True, couple=True, umbrella=True)),
+        ("abrazada a otro chico.", dict(t="street", rain=True, couple=True, umbrella=True)),
         ("Ni siquiera lo miró.", dict(t="street", rain=True, man=True, sad=True)),
         ("Le dio refugio. Otro le dio amor.", None),
     ]),
