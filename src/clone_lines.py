@@ -34,7 +34,7 @@ def main():
     import pyworld as pw
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
-    torch.manual_seed(0)
+    torch.manual_seed(int.from_bytes(os.urandom(4), "little") if os.environ.get("LINES") else 0)
     tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     wm = WhisperModel("small", device="cpu", compute_type="int8")
     ref = anchor                                             # every line is judged against the same anchor
