@@ -61,14 +61,26 @@ def voices(ids):
                 # judge every one-voice take AFTER it is turned into a whisper: keep the clearest one
                 import soundfile as sf
                 from whisper3 import whisper, load, SR as WSR
+                vj = os.path.join(d, "voice.json")
+                v = json.load(open(vj)) if os.path.exists(vj) else {}
+                sp = os.path.join(d, "clone", "sims.json")
+                sims = json.load(open(sp)) if os.path.exists(sp) else {}
                 for k, f in enumerate(clone):
                     ws = tr(f)
                     r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
                     wf = os.path.join(d, "clone", "W%02d_%d.wav" % (i, k))
                     if not os.path.exists(wf):
-                        sf.write(wf, whisper(load(f)), WSR)
+                        sf.write(wf, whisper(load(f), v.get("keep", 0.0)), WSR)
+                        fm = v.get("formant", 1.0)               # per-voice vocal size: a different woman
+                        if abs(fm - 1) > 0.005:
+                            tmp = wf + ".tmp.wav"
+                            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wf, "-af",
+                                            "asetrate=%d,aresample=%d,atempo=%.4f" % (WSR * fm, WSR, 1 / fm),
+                                            tmp], check=True)
+                            os.replace(tmp, wf)
                     rw = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in tr(wf))), norm(text)).ratio()
-                    cands.append((2 * rw + r, wf, ws, r))
+                    sim = sims.get(os.path.basename(f), 0.8)       # same woman as this video's voice
+                    cands.append((2 * rw + r + 1.5 * sim - (3 if sim < 0.7 else 0), wf, ws, r, sim))
             else:
                 pick = os.path.join(d, "clone", "pick%02d.json" % i)
                 files = [json.load(open(pick))["pick"]] if os.path.exists(pick) else \
@@ -83,7 +95,9 @@ def voices(ids):
                     cands.append(((r > 0.93) * 10 + r - (f0 > 0).mean() * 0.5 - abs(fm - 195) / 200, f, ws, r))
             if not cands:
                 raise SystemExit("missing takes for %s line %d" % (s["id"], i))
-            _, f, ws, r = max(cands)
+            best = max(cands)
+            _, f, ws, r = best[:4]
+            vsim = best[4] if len(best) > 4 else 1.0
             dur = len(pcm(f)) / 16000
             a = max(0, ws[0][0] - 0.3) if ws else 0
             last = ws[min(nw, len(ws)) - 1] if ws else None          # cut stray sounds after the last word
@@ -95,7 +109,7 @@ def voices(ids):
             w2 = tr(out)
             words["L%02d.mp3" % i] = w2[:nw] if len(w2) >= nw else w2
             rw = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in w2)), norm(text)).ratio()
-            print(s["id"], i, "r=%.2f rw=%.2f" % (r, rw), " ".join(x[2] for x in w2), flush=True)
+            print(s["id"], i, "r=%.2f rw=%.2f sim=%.2f" % (r, rw, vsim), " ".join(x[2] for x in w2), flush=True)
         json.dump(words, open(os.path.join(d, "words.json"), "w"))
 
 

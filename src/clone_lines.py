@@ -24,6 +24,11 @@ def main():
     anchor = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "voice_samples", "young", "anchor_A.wav")
     exa = float(sys.argv[4]) if len(sys.argv) > 4 else 0.6
     cfg = float(sys.argv[5]) if len(sys.argv) > 5 else 0.35
+    vj = os.path.join(OUT, str(sid), "voice.json")              # this video's own voice
+    if len(sys.argv) <= 3 and os.path.exists(vj):
+        v = json.load(open(vj))
+        anchor, exa, cfg = v["anchor"], v.get("exa", exa), v.get("cfg", cfg)
+    print("voice", anchor, exa, cfg, flush=True)
     import torch
     import librosa
     import pyworld as pw
@@ -61,6 +66,10 @@ def main():
             vo = float((f0 > 0).mean())                      # voiced share: lower = more whispered
             score = (r > 0.97) * 10 + (r > 0.93) * 10 + r + sim - 2 * vo   # right words first
             print(sid, i, k, "r=%.2f sim=%.2f voiced=%.2f" % (r, sim, vo), said.strip(), flush=True)
+            sp = os.path.join(d, "sims.json")
+            sims = json.load(open(sp)) if os.path.exists(sp) else {}
+            sims[os.path.basename(f)] = sim
+            json.dump(sims, open(sp, "w"))
             if best is None or score > best[0]:
                 best = (score, f, r, sim)
             if r > 0.97 and sim > 0.8 and vo < 0.45 and not only:
