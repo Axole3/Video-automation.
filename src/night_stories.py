@@ -115,3 +115,6 @@ STORIES = [
         ("Algunos solo miran el baile desde afuera.", None),
     ]),
 ]
+
+from night20_stories import STORIES as _S20  # noqa: E402  (batch 201-220)
+STORIES += _S20

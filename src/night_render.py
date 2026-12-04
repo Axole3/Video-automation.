@@ -88,7 +88,8 @@ def voices(ids):
                             % (a, b, max(0, b - a - 0.3)) + POL, "-b:a", "192k", out], check=True)
             w2 = tr(out)
             words["L%02d.mp3" % i] = w2[:nw] if len(w2) >= nw else w2
-            print(s["id"], i, "r=%.2f" % r, " ".join(x[2] for x in w2), flush=True)
+            rw = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in w2)), norm(text)).ratio()
+            print(s["id"], i, "r=%.2f rw=%.2f" % (r, rw), " ".join(x[2] for x in w2), flush=True)
         json.dump(words, open(os.path.join(d, "words.json"), "w"))
 
 
@@ -118,13 +119,19 @@ def auto_sfx(lines):
 def render(ids):
     import shorts_batch as sb
     from night_kit import draw_spec, caption_plain
+    import night_kit as nk0
+    BASE = dict(man=nk0.MAN, woman=nk0.WOMAN, rival=nk0.RIVAL)
     sb.BD = OUT
     for s in sel(ids):
         specs = {k + 1: sp for k, (text, sp) in enumerate(s["lines"]) if sp}
         lines = [(text, (k + 1) if sp else None, set()) for k, (text, sp) in enumerate(s["lines"])]
         sfx, amb = auto_sfx(s["lines"])
+        import night_kit as nk
+        from night_kit2 import cast, make_caption
+        cs = s.get("cast", {})                     # a different man / woman / rival per video
+        nk.MAN, nk.WOMAN, nk.RIVAL = (cast(BASE[k], **cs.get(k, {})) for k in ("man", "woman", "rival"))
         sb.STORIES[str(s["id"])] = dict(out="%d_%s.mp4" % (s["id"], s["slug"]), lines=lines, sfx=sfx, amb=amb,
-                                        caption_fn=caption_plain)
+                                        caption_fn=make_caption(s.get("hook")) if s.get("hook") else caption_plain)
 
         def scene(c, n, ts, dur, specs=specs):
             draw_spec(c, specs[n], ts, ts / max(dur, 0.01))

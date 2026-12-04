@@ -86,8 +86,9 @@ def draw_back(c, ch, x, y, s, t, walk=False):
     c.restore()
 
 
-def back_head_fg(c, ch=MAN):
+def back_head_fg(c, ch=None):
     """Big back-of-head silhouette in the foreground (looking at something)."""
+    ch = ch or MAN
     c.save()
     c.translate(W / 2, H + 40)
     blob(c, 0, -120, 330, 260, dark(ch.shirt, 0.55))
@@ -229,7 +230,8 @@ def chat_screen(spec):
     return draw
 
 
-def couple_photo(c, x, y, s, t, a=WOMAN, b=MAN, mood_a="smile", mood_b="smile"):
+def couple_photo(c, x, y, s, t, a=None, b=None, mood_a="smile", mood_b="smile"):
+    a, b = a or WOMAN, b or MAN
     draw_char(c, b, x + 120 * s, y, 0.55 * s, t, dict(mood=mood_b, look=-0.4, blink_seed=9))
     draw_char(c, a, x - 110 * s, y + 10 * s, 0.55 * s, t, dict(mood=mood_a, look=0.4, blink_seed=8))
 
@@ -439,7 +441,8 @@ def window_scene(c, spec, t, prog):
         if spec.get("place") == "cinema":
             clay_box(c, wx + 80, wy + 120, ww - 160, 320, 10, rgb("#8fb3ff"))
         mood = spec.get("mood", "smile")
-        pose = dict(mood="laugh" if mood == "laugh" else ("polite" if mood == "read" else "smile"),
+        pose = dict(mood="laugh" if mood == "laugh" else ("polite" if mood == "read" else
+                                                          ("sad" if mood == "sad" else "smile")),
                     look=0.5, blink_seed=4)
         if mood == "wave":
             pose["arm_r"] = 2.6 + 0.3 * math.sin(t * 6)
@@ -639,9 +642,13 @@ def draw_spec(c, spec, t, prog):
         phone_scene(c, call_screen(spec), t, prog)
     else:
         cam(c, prog)
-        {"room": room_scene, "mirror": mirror_scene, "street": street_scene, "hall": hall_scene,
-         "window": window_scene, "cake": cake_scene, "letter": letter_scene,
-         "gift": gift_scene}[kind](c, spec, t, prog)
+        fn = {"room": room_scene, "mirror": mirror_scene, "street": street_scene, "hall": hall_scene,
+              "window": window_scene, "cake": cake_scene, "letter": letter_scene,
+              "gift": gift_scene}.get(kind)
+        if fn is None:
+            from night_kit2 import SCENES
+            fn = SCENES[kind]
+        fn(c, spec, t, prog)
     c.restore()
     night_finish(c)
 
