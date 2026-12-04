@@ -327,3 +327,36 @@ What's improved over batch 8:
 | 110 | 110_la_fiesta_de_graduacion.mp4 | `Algunos solo miran el baile desde afuera 💃` |
 
 **Hashtags:** `#historiastristes #storytime #animacion #parati #desamor #fyp`
+
+## Night series 2 (201–220): whispers only, one voice
+
+Spanish, about 25–33 s each, no music (add your own soft sad piano or lo-fi at low volume).
+Every video opens with a bold title for 3 s. Post the closing line as the caption so people quote it in comments.
+
+Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime #fyp #parati
+
+| Video | On-screen hook | Caption (closing line) |
+|---|---|---|
+| 201_el_mesero.mp4 | Le dibujaba corazones en el café | Le sirvió su amor... ella pidió otra cosa. |
+| 202_el_gimnasio.mp4 | Seis meses entrenando solo por ella | Hay cosas que no se levantan con pesas. |
+| 203_el_conductor.mp4 | La llevaba a casa todos los jueves | La llevó a todos lados... menos a su corazón. |
+| 204_la_azotea.mp4 | Ensayó tres semanas esta confesión | Le dio las estrellas... ella quería otro cielo. |
+| 205_el_bus_de_las_siete.mp4 | Tomaba el mismo bus solo para verla | Ella nunca supo que él existía. |
+| 206_la_foto_del_viaje.mp4 | Lo recortaron de la foto | Estuvo ahí... solo que nadie lo quiso ver. |
+| 207_la_cita_a_ciegas.mp4 | Ella nunca había visto su cara | Le encantaban sus palabras... no su cara. |
+| 208_el_concierto.mp4 | Compró dos boletos. Usó uno | Le dedicó una canción... ella se la cantó a otro. |
+| 209_el_dibujo.mp4 | La dibujó en secreto durante un año | La vio mejor que nadie... y nadie lo vio a él. |
+| 210_el_gato_perdido.mp4 | La ayudó a encontrar lo que perdió | Encontró lo que ella perdió... nunca lo que él buscaba. |
+| 211_la_sorpresa.mp4 | Ella le pidió ayuda con una sorpresa | Construyó su felicidad... para que otro la viviera. |
+| 212_el_karaoke.mp4 | Le cantó frente a todos. Nadie aplaudió | Él cantó con el corazón... ella escuchó con los ojos. |
+| 213_la_mudanza.mp4 | Cargó cada caja. Cinco pisos | Le construyó un hogar... para otro. |
+| 214_el_mensaje_equivocado.mp4 | Le llegó un te amo a medianoche | Por diez segundos... fue el hombre más feliz. |
+| 215_su_nombre_en_la_arena.mp4 | Escribió su nombre en la arena | Hay nombres que solo recuerda el mar. |
+| 216_la_cena.mp4 | Cocinó por primera vez para ella | Puso la mesa para dos... y cenó solo. |
+| 217_el_hermano.mp4 | Ella venía a su casa todos los días | Siempre estuvo cerca... del lado equivocado. |
+| 218_la_bufanda.mp4 | Aprendió a tejer solo por ella | Quiso darle calor... ella eligió otro abrazo. |
+| 219_el_viaje.mp4 | Organizó el viaje solo para estar con ella | Él manejó el viaje... ella eligió el destino. |
+| 220_tres_palabras.mp4 | Tres años de amor en un solo mensaje | Tres años... respondidos con tres palabras. |
+
+**Posting tips:** post 1–3 a day at the same times; pin a comment asking "¿Te ha pasado?"; reply to early comments in the first hour; reuse the strongest performers' hooks in new stories.
+
