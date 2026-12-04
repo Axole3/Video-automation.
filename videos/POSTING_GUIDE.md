@@ -360,3 +360,6 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 
 **Posting tips:** post 1–3 a day at the same times; pin a comment asking "¿Te ha pasado?"; reply to early comments in the first hour; reuse the strongest performers' hooks in new stories.
 
+
+### Voice per video (201–220)
+Each video has its own whispering voice: 201 = V01, 202 = V02 … 220 = V20. Samples: `voice_samples/voices20/` (lineup_V01_to_V20.mp3 and V##_sample.mp3).
