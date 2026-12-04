@@ -72,10 +72,11 @@ def voices(ids):
                     if not os.path.exists(wf):
                         sf.write(wf, whisper(load(f), v.get("keep", 0.0)), WSR)
                         fm = v.get("formant", 1.0)               # per-voice vocal size: a different woman
-                        if abs(fm - 1) > 0.005:
+                        tp = v.get("tempo", 1.0)                 # and her own pace
+                        if abs(fm - 1) > 0.005 or abs(tp - 1) > 0.005:
                             tmp = wf + ".tmp.wav"
                             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wf, "-af",
-                                            "asetrate=%d,aresample=%d,atempo=%.4f" % (WSR * fm, WSR, 1 / fm),
+                                            "asetrate=%d,aresample=%d,atempo=%.4f" % (WSR * fm, WSR, tp / fm),
                                             tmp], check=True)
                             os.replace(tmp, wf)
                     rw = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in tr(wf))), norm(text)).ratio()
