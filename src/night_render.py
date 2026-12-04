@@ -21,9 +21,15 @@ POL = ("highpass=f=80,equalizer=f=220:t=q:w=1:g=2,highshelf=f=7000:g=-3,"
 WHISPER_ONLY = os.environ.get("WHISPER_ONLY", "1") == "1"   # the user wants whispers only
 
 
+NUM = {"1": "uno", "2": "dos", "3": "tres", "4": "cuatro", "5": "cinco", "6": "seis", "7": "siete", "8": "ocho",
+       "9": "nueve", "10": "diez", "11": "once", "12": "doce", "15": "quince", "20": "veinte", "30": "treinta"}
+
+
 def norm(s):
     s = "".join(ch for ch in s if ord(ch) < 0x2000)
-    return re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore").decode())
+    s = re.sub(r"\d+", lambda m: " %s " % NUM.get(m.group(), m.group()), s)   # whisper writes numbers as digits
+    return " ".join(re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore")
+                           .decode()).split())
 
 
 def pcm(f, dt=np.float32, fmt="f32le"):
