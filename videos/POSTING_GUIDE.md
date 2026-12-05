@@ -328,7 +328,7 @@ What's improved over batch 8:
 
 **Hashtags:** `#historiastristes #storytime #animacion #parati #desamor #fyp`
 
-## Night series 2 (201–220): whispers only, one voice
+## Night series 2 (201–220): soft, sad whispery voices, a different one per video
 
 Spanish, about 25–33 s each, no music (add your own soft sad piano or lo-fi at low volume).
 Every video opens with a bold title for 3 s. Post the closing line as the caption so people quote it in comments.
@@ -362,4 +362,6 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 
 
 ### Voice per video (201–220)
-Each video has its own whispering voice: 201 = V01, 202 = V02 … 220 = V20. Samples: `voice_samples/voices20/` (lineup_V01_to_V20.mp3 and V##_sample.mp3).
+Each video has its own natural, calm, whispery voice (no robotic whisper effect): 201 = W01, 202 = W02 … 220 = W20.
+The delivery gets slower, softer and sadder line by line, so the last line lands hardest.
+Voice samples: `voice_samples/voices20w/` (lineup_W01_to_W20.mp3 and W##.wav).
