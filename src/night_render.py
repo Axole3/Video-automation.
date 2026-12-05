@@ -69,6 +69,10 @@ def voices(ids):
                     ws = tr(f)
                     r = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in ws)), norm(text)).ratio()
                     wf = os.path.join(d, "clone", "W%02d_%d.wav" % (i, k))
+                    if v.get("natural"):                       # natural soft voice: no whisper effect at all
+                        sim = sims.get(os.path.basename(f), 0.8)
+                        cands.append((3 * r + 1.5 * sim - (3 if sim < 0.7 else 0), f, ws, r, sim))
+                        continue
                     if not os.path.exists(wf):
                         sf.write(wf, whisper(load(f), v.get("keep", 0.0)), WSR)
                         fm = v.get("formant", 1.0)               # per-voice vocal size: a different woman
@@ -104,9 +108,18 @@ def voices(ids):
             last = ws[min(nw, len(ws)) - 1] if ws else None          # cut stray sounds after the last word
             b = min(dur, last[1] + 0.6) if last else dur
             out = os.path.join(d, "L%02d.mp3" % i)
+            vj = os.path.join(d, "voice.json")
+            vv = json.load(open(vj)) if os.path.exists(vj) else {}
+            chain = POL
+            if vv.get("natural"):
+                # smooth + calm, and sadder toward the end: a little slower, darker and softer each line
+                pos = (i - 1) / max(1, len(s["lines"]) - 1)
+                chain = ("atempo=%.3f,highpass=f=70,equalizer=f=250:t=q:w=1:g=1.5,highshelf=f=6000:g=%.1f,"
+                         "acompressor=threshold=-24dB:ratio=1.8:attack=20:release=300,aecho=0.8:0.5:35:0.10,"
+                         "volume=%.1fdB" % (1 - 0.08 * pos, -4 - 2.5 * pos, -2.5 * pos))
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
                             "atrim=%.2f:%.2f,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=%.2f:d=0.3,"
-                            % (a, b, max(0, b - a - 0.3)) + POL, "-b:a", "192k", out], check=True)
+                            % (a, b, max(0, b - a - 0.3)) + chain, "-b:a", "192k", out], check=True)
             w2 = tr(out)
             words["L%02d.mp3" % i] = w2[:nw] if len(w2) >= nw else w2
             rw = difflib.SequenceMatcher(None, norm(" ".join(x[2] for x in w2)), norm(text)).ratio()

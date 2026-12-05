@@ -28,6 +28,9 @@ def main():
     if len(sys.argv) <= 3 and os.path.exists(vj):
         v = json.load(open(vj))
         anchor, exa, cfg = v["anchor"], v.get("exa", exa), v.get("cfg", cfg)
+        ramp = v.get("ramp")          # sadness that builds: [exa_first, exa_last, cfg_first, cfg_last]
+    else:
+        ramp = None
     print("voice", anchor, exa, cfg, flush=True)
     import torch
     import librosa
@@ -55,7 +58,9 @@ def main():
         k0 = len([1 for x in os.listdir(d) if x.startswith("L%02d_" % i)]) if only else 0
         for k in range(k0, k0 + takes):
             f = os.path.join(d, "L%02d_%d.wav" % (i, k))
-            w = tts.generate(text, language_id="es", audio_prompt_path=anchor, exaggeration=exa, cfg_weight=cfg)
+            pos = (i - 1) / max(1, len(st["lines"]) - 1)
+            e_i, c_i = (ramp[0] + (ramp[1] - ramp[0]) * pos, ramp[2] + (ramp[3] - ramp[2]) * pos) if ramp else (exa, cfg)
+            w = tts.generate(text, language_id="es", audio_prompt_path=anchor, exaggeration=e_i, cfg_weight=c_i)
             sf.write(f, w.squeeze(0).numpy(), tts.sr)
             segs, _ = wm.transcribe(pcm(f), language="es")
             said = " ".join(sg.text for sg in segs)
