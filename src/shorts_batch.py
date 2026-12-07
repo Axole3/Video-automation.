@@ -126,7 +126,7 @@ def plan(key):
         clips.append((seg, rms, [(x, y, w) for (x, y), w in zip(tim, sw)], img, hl))
     ref = np.median([c[1] for c in clips])
     segs, t = [], 0.25
-    total = sum(len(c[0]) for c in clips) / SR + 0.5 * len(clips) + 3
+    total = sum(len(c[0]) for c in clips) / SR + max(0.55 * len(clips), sum(st.get("gaps") or [])) + 3
     voice = np.zeros(int(total * SR))
     prev_img = clips[0][3]
     gl = st.get("gaps")                       # optional pause before each line (sad stories breathe more)
