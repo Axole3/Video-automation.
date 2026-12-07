@@ -129,8 +129,9 @@ def plan(key):
     total = sum(len(c[0]) for c in clips) / SR + 0.5 * len(clips) + 3
     voice = np.zeros(int(total * SR))
     prev_img = clips[0][3]
-    for seg, rms, words, img, hl in clips:
-        gap = 0.0 if not segs else (0.55 if img != prev_img else 0.3)
+    gl = st.get("gaps")                       # optional pause before each line (sad stories breathe more)
+    for k, (seg, rms, words, img, hl) in enumerate(clips):
+        gap = 0.0 if not segs else (gl[k] if gl else (0.55 if img != prev_img else 0.3))
         start = t + gap
         seg = seg * (ref / rms) ** 0.8
         i = int(start * SR)

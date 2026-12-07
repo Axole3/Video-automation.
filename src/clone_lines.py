@@ -60,6 +60,9 @@ def main():
             f = os.path.join(d, "L%02d_%d.wav" % (i, k))
             pos = (i - 1) / max(1, len(st["lines"]) - 1)
             e_i, c_i = (ramp[0] + (ramp[1] - ramp[0]) * pos, ramp[2] + (ramp[3] - ramp[2]) * pos) if ramp else (exa, cfg)
+            if st.get("feel"):                               # spoken the way the scene feels
+                from night_render import FEEL
+                e_i, c_i = FEEL[st["feel"][i - 1]]["exa"], FEEL[st["feel"][i - 1]]["cfg"]
             w = tts.generate(text, language_id="es", audio_prompt_path=anchor, exaggeration=e_i, cfg_weight=c_i)
             sf.write(f, w.squeeze(0).numpy(), tts.sr)
             segs, _ = wm.transcribe(pcm(f), language="es")

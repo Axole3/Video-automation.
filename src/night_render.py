@@ -37,6 +37,17 @@ def pcm(f, dt=np.float32, fmt="f32le"):
                                          "16000", "-"], capture_output=True).stdout, dt)
 
 
+# how each feeling is spoken: Chatterbox exaggeration / cfg, then (tempo, high-shelf dB, volume dB),
+# and the pause before the line. Warm memories flow; the turn is hurt; the aftermath is quiet and slow.
+FEEL = dict(
+    warm=dict(exa=0.35, cfg=0.50, polish=(0.99, -3.5, 0.0), gap=0.45),
+    hope=dict(exa=0.40, cfg=0.45, polish=(0.97, -4.0, 0.0), gap=0.50),
+    hurt=dict(exa=0.55, cfg=0.35, polish=(0.94, -5.0, -1.0), gap=0.75),
+    numb=dict(exa=0.40, cfg=0.30, polish=(0.91, -6.0, -2.0), gap=0.80),
+    final=dict(exa=0.50, cfg=0.30, polish=(0.88, -7.0, -2.5), gap=1.10),
+)
+
+
 def sel(ids):
     return [s for s in STORIES if not ids or str(s["id"]) in ids]
 
@@ -114,9 +125,12 @@ def voices(ids):
             if vv.get("natural"):
                 # smooth + calm, and sadder toward the end: a little slower, darker and softer each line
                 pos = (i - 1) / max(1, len(s["lines"]) - 1)
+                tempo, shelf, vol = 1 - 0.08 * pos, -4 - 2.5 * pos, -2.5 * pos
+                if s.get("feel"):                    # the voice follows what the scene is feeling
+                    tempo, shelf, vol = FEEL[s["feel"][i - 1]]["polish"]
                 chain = ("atempo=%.3f,highpass=f=70,equalizer=f=250:t=q:w=1:g=1.5,highshelf=f=6000:g=%.1f,"
                          "acompressor=threshold=-24dB:ratio=1.8:attack=20:release=300,aecho=0.8:0.5:35:0.10,"
-                         "volume=%.1fdB" % (1 - 0.08 * pos, -4 - 2.5 * pos, -2.5 * pos))
+                         "volume=%.1fdB" % (tempo, shelf, vol))
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
                             "atrim=%.2f:%.2f,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=%.2f:d=0.3,"
                             % (a, b, max(0, b - a - 0.3)) + chain, "-b:a", "192k", out], check=True)
@@ -165,6 +179,7 @@ def render(ids):
         cs = s.get("cast", {})                     # a different man / woman / rival per video
         nk.MAN, nk.WOMAN, nk.RIVAL = (cast(BASE[k], **cs.get(k, {})) for k in ("man", "woman", "rival"))
         sb.STORIES[str(s["id"])] = dict(out="%d_%s.mp4" % (s["id"], s["slug"]), lines=lines, sfx=sfx, amb=amb,
+                                        gaps=[0] + [FEEL[f]["gap"] for f in s["feel"][1:]] if s.get("feel") else None,
                                         caption_fn=make_caption(s.get("hook")) if s.get("hook") else caption_plain)
 
         def scene(c, n, ts, dur, specs=specs):

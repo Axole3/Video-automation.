@@ -495,6 +495,18 @@ def letter_scene(c, spec, t, prog):
     clay_box(c, 190, 700, 700, 480, 20, rgb("#efe6d8"))
     if k > 0:
         clay_box(c, 240, 700 - 420 * k, 600, 520, 14, rgb("#fffaf2"))
+        if spec.get("note"):                     # a handwritten page instead of the wedding card
+            top = 700 - 420 * k
+            for j, ln in enumerate(spec["note"]):
+                text(c, ln, W / 2, top + 120 + j * 75, 46, col=(0.4, 0.3, 0.3), center=True)
+            for j in range(5):
+                c.set_source_rgba(0.6, 0.65, 0.8, 0.35)
+                c.set_line_width(2)
+                c.move_to(280, top + 140 + j * 75); c.line_to(800, top + 140 + j * 75); c.stroke()
+            return_card = True
+        else:
+            return_card = False
+    if k > 0 and not return_card:
         text(c, "Nuestra Boda", W / 2, 700 - 420 * k + 140, 58, col=(0.55, 0.42, 0.3), bold=True, center=True)
         text(c, "Ella  &  Él", W / 2, 700 - 420 * k + 230, 44, col=(0.45, 0.35, 0.3), center=True)
         for sx in (-1, 1):

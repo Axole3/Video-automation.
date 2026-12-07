@@ -118,3 +118,5 @@ STORIES = [
 
 from night20_stories import STORIES as _S20  # noqa: E402  (batch 201-220)
 STORIES += _S20
+from night30_stories import STORIES as _S30  # noqa: E402
+STORIES += _S30
