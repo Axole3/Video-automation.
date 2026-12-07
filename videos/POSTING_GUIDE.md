@@ -365,3 +365,27 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 Each video has its own natural, calm, whispery voice (no robotic whisper effect): 201 = W01, 202 = W02 … 220 = W20.
 The delivery gets slower, softer and sadder line by line, so the last line lands hardest.
 Voice samples: `voice_samples/voices20w/` (lineup_W01_to_W20.mp3 and W##.wav).
+
+
+## Night series 3 (221–230): smooth, sad voices that follow the scene
+
+Spanish, about 30–35 s each, no music (add your own soft sad piano at low volume).
+Each video has its own voice, X01–X10 (221 = X01 … 230 = X10). They were picked to sound like 211's voice
+(smooth, clean, genuine), with a sadder tone. Every line is spoken the way its scene feels: sweet memories flow,
+the moment it breaks sounds hurt, the aftermath is slow and quiet, and the closing line is the saddest, after the longest pause.
+Voice samples: `voice_samples/voices30x/` (lineup_X01_to_X10.mp3, X##_sample.mp3).
+
+Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime #fyp #parati
+
+| Video | On-screen hook | Caption (closing line) |
+|---|---|---|
+| 221_el_paraguas.mp4 | Siempre llevaba dos paraguas | La cuidó de la lluvia... y nadie lo cuidó a él. |
+| 222_el_pastel.mp4 | Horneó su primer pastel para ella | Hizo su primer pastel... y celebró solo. |
+| 223_la_carta_robada.mp4 | Ella le agradeció la carta a otro | Ella se enamoró de sus palabras... con otra cara. |
+| 224_las_llamadas.mp4 | Ella lo llamaba cuando no podía dormir | Fue su voz cada noche... nunca su sueño. |
+| 225_la_flor_del_lunes.mp4 | Cada lunes, una flor en su escritorio | Sembró cada flor... otro se llevó la primavera. |
+| 226_el_fotografo.mp4 | La hizo famosa con su cámara | La vio mejor que nadie... y ella nunca lo miró. |
+| 227_la_botella.mp4 | La botella se detuvo en él | Su primer beso... fue un no cuenta. |
+| 228_la_playlist.mp4 | Le hizo una playlist de cien canciones | Le dio cien canciones... ella se las cantó a otro. |
+| 229_el_diario.mp4 | Encontró su diario y no lo leyó | Él cuidó sus secretos... y ella nunca supo el suyo. |
+| 230_la_estacion.mp4 | Esperó en la estación hasta el último tren | La esperó toda la vida... ella llegó por otro. |
