@@ -22,7 +22,7 @@ WHISPER_ONLY = os.environ.get("WHISPER_ONLY", "1") == "1"   # the user wants whi
 
 
 NUM = {"1": "uno", "2": "dos", "3": "tres", "4": "cuatro", "5": "cinco", "6": "seis", "7": "siete", "8": "ocho",
-       "9": "nueve", "10": "diez", "11": "once", "12": "doce", "15": "quince", "20": "veinte", "30": "treinta"}
+       "9": "nueve", "10": "diez", "11": "once", "12": "doce", "15": "quince", "20": "veinte", "30": "treinta", "100": "cien", "1000": "mil"}
 
 
 def norm(s):
