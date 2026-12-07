@@ -389,3 +389,17 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 | 228_la_playlist.mp4 | Le hizo una playlist de cien canciones | Le dio cien canciones... ella se las cantó a otro. |
 | 229_el_diario.mp4 | Encontró su diario y no lo leyó | Él cuidó sus secretos... y ella nunca supo el suyo. |
 | 230_la_estacion.mp4 | Esperó en la estación hasta el último tren | La esperó toda la vida... ella llegó por otro. |
+
+
+## Night series 4 (231–235): whispered in your ear
+
+Each video is whispered by a different woman (Y01–Y05, in `voice_samples/voices35y/`): half her voice, half breath,
+dry and close, slow with long pauses, and softer overall (about -17 LUFS) so your music can sit underneath.
+
+| Video | Voice | On-screen hook | Caption (closing line) |
+|---|---|---|---|
+| 231_la_ventana_de_enfrente.mp4 | Y01 | Cada noche la saludaba desde su ventana | Nunca lo saludó a él... saludaba a través de él. |
+| 232_el_abrigo.mp4 | Y02 | Le prestó su abrigo en pleno invierno | Le dio su calor... y ella se lo llevó a otro. |
+| 233_el_examen.mp4 | Y03 | Estudió de noche para que ella aprobara | Le enseñó todas las respuestas... menos la que importaba. |
+| 234_el_audio.mp4 | Y04 | Ella le mandó un audio por error | Siete segundos... y todo lo que él era cupo en una palabra. |
+| 235_la_estrella_fugaz.mp4 | Y05 | Los dos pidieron un deseo | Pidieron el mismo cielo... y solo uno tuvo suerte. |
