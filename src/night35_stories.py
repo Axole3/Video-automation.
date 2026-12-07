@@ -1,0 +1,67 @@
+"""5 more night stories (231-235), told slowly and whispered, each by a different woman (voices Y01-Y05).
+Delivery modelled on a reference the user liked: soft, breathy, slow, with long pauses between lines."""
+from night20_stories import C
+
+S = dict
+STORIES = [
+    S(id=231, slug="la_ventana_de_enfrente", hook="Cada noche la saludaba\ndesde su ventana", cast=C(2, 2, 1), slow=True,
+      feel=["warm", "warm", "hope", "hope", "hope", "hurt", "hurt", "numb", "final"], lines=[
+        ("Cada noche, él miraba la luz de su ventana.", S(t="window", place="home", mood="read")),
+        ("Ella leía. Él la miraba leer.", S(t="window", place="home", mood="smile")),
+        ("Una noche, se atrevió a saludarla.", S(t="street2", man=True)),
+        ("Y ella... le devolvió el saludo.", S(t="window", place="home", mood="laugh")),
+        ("Él no durmió de felicidad.", S(t="room", pose="happy")),
+        ("La noche siguiente, volvió a saludarla.", S(t="street2", man=True)),
+        ("Pero ella saludaba al chico de abajo.", S(t="window", place="home", mood="laugh", couple=True)),
+        ("Él cerró la cortina. Despacio.", S(t="room", pose="sad", dark=True)),
+        ("Nunca lo saludó a él... saludaba a través de él.", None),
+    ]),
+    S(id=232, slug="el_abrigo", hook="Le prestó su abrigo\nen pleno invierno", cast=C(4, 0, 3), slow=True,
+      feel=["warm", "warm", "warm", "hope", "hurt", "hurt", "numb", "numb", "final"], lines=[
+        ("Esa noche hacía mucho frío.", S(t="street", rain=True, woman=True)),
+        ("Él le puso su abrigo sobre los hombros.", S(t="street", woman=True, man=True)),
+        ("Caminó a casa temblando, pero sonriendo.", S(t="street", walk=True, rain=True)),
+        ("Una semana después, ella se lo devolvió.", S(t="gift")),
+        ("Olía a un perfume que no era suyo.", S(t="room", pose="sad")),
+        ("Lo había usado en su cita con otro.", S(t="story", text="la mejor noche ❄️💕")),
+        ("Él guardó el abrigo en el fondo del armario.", S(t="room", pose="sad", dark=True)),
+        ("Desde entonces, siempre tiene frío.", S(t="street2", man=True, sad=True, rain=True)),
+        ("Le dio su calor... y ella se lo llevó a otro.", None),
+    ]),
+    S(id=233, slug="el_examen", hook="Estudió de noche\npara que ella aprobara", cast=C(1, 4, 0), slow=True,
+      feel=["warm", "warm", "hope", "hope", "hurt", "hurt", "numb", "numb", "final"], lines=[
+        ("Ella iba a reprobar matemáticas.", S(t="window", place="school", mood="sad")),
+        ("Él le hizo resúmenes. Noche tras noche.", S(t="room", pose="write", clock=True)),
+        ("Ella aprobó con la nota más alta.", S(t="chat", msgs=[("her", "¡aprobé! 😭💕")], status="en línea")),
+        ("Él compró un pastel para celebrarlo.", S(t="cake")),
+        ("Pero ella ya estaba celebrando.", S(t="window", place="party", mood="laugh", couple=True)),
+        ("Con el chico que le copió las respuestas.", S(t="photo", flash=True)),
+        ("Él apagó las velas solo.", S(t="cake", melt=True)),
+        ("Y guardó los resúmenes en un cajón.", S(t="room", pose="sad", dark=True)),
+        ("Le enseñó todas las respuestas... menos la que importaba.", None),
+    ]),
+    S(id=234, slug="el_audio", hook="Ella le mandó\nun audio por error", cast=C(3, 5, 2), slow=True,
+      feel=["warm", "warm", "hope", "hurt", "hurt", "numb", "numb", "numb", "final"], lines=[
+        ("Hablaban todos los días.", S(t="chat", msgs=[("her", "buenas noches 🌙")], status="en línea")),
+        ("Él guardaba cada mensaje.", S(t="room", pose="phone")),
+        ("Una noche, le llegó un audio.", S(t="chat", msgs=[("her", "🎤 0:07")], status="grabando audio...")),
+        ("Era para su amiga.", S(t="room", pose="phone", dark=True)),
+        ("Es muy bueno conmigo... pero es feo.", S(t="chat", msgs=[("her", "🎤 0:07"), ("her", "perdón, no era para ti")], status="en línea")),
+        ("Ella le escribió: perdón, no era para ti.", S(t="lock", note="perdón, no era para ti 😕")),
+        ("Él respondió: tranquila, no pasa nada.", S(t="chat", msgs=[("me", "tranquila, no pasa nada 🙂")], status="en línea")),
+        ("Y escuchó el audio cien veces.", S(t="room", pose="sad", clock=True)),
+        ("Siete segundos... y todo lo que él era cupo en una palabra.", None),
+    ]),
+    S(id=235, slug="la_estrella_fugaz", hook="Los dos pidieron\nun deseo", cast=C(0, 1, 4), slow=True,
+      feel=["warm", "warm", "hope", "hope", "warm", "hurt", "hurt", "numb", "final"], lines=[
+        ("Esa noche, vieron una estrella fugaz.", S(t="rooftop", shooting=True)),
+        ("Los dos cerraron los ojos y pidieron un deseo.", S(t="rooftop", woman=True)),
+        ("Él pidió que ella lo quisiera.", S(t="rooftop")),
+        ("Ella sonrió. ¿Qué pediste tú?", S(t="rooftop", woman=True)),
+        ("Él dijo: es un secreto.", S(t="mirror", happy=True)),
+        ("Un mes después, ella le escribió feliz.", S(t="chat", msgs=[("her", "¡se cumplió mi deseo! 🌠")], status="en línea")),
+        ("Él por fin se fijó en mí.", S(t="window", place="home", mood="laugh", couple=True)),
+        ("Él volvió a la azotea. Solo.", S(t="rooftop")),
+        ("Pidieron el mismo cielo... y solo uno tuvo suerte.", None),
+    ]),
+]

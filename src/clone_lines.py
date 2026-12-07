@@ -28,9 +28,11 @@ def main():
     if len(sys.argv) <= 3 and os.path.exists(vj):
         v = json.load(open(vj))
         anchor, exa, cfg = v["anchor"], v.get("exa", exa), v.get("cfg", cfg)
+        exa_add, cfg_max = v.get("exa_add", 0.0), v.get("cfg_max", 1.0)   # more feeling, slower
         ramp = v.get("ramp")          # sadness that builds: [exa_first, exa_last, cfg_first, cfg_last]
     else:
         ramp = None
+        exa_add, cfg_max = 0.0, 1.0
     print("voice", anchor, exa, cfg, flush=True)
     import torch
     import librosa
@@ -63,6 +65,7 @@ def main():
             if st.get("feel"):                               # spoken the way the scene feels
                 from night_render import FEEL
                 e_i, c_i = FEEL[st["feel"][i - 1]]["exa"], FEEL[st["feel"][i - 1]]["cfg"]
+            e_i, c_i = e_i + exa_add, min(c_i, cfg_max)
             w = tts.generate(text, language_id="es", audio_prompt_path=anchor, exaggeration=e_i, cfg_weight=c_i)
             sf.write(f, w.squeeze(0).numpy(), tts.sr)
             segs, _ = wm.transcribe(pcm(f), language="es")

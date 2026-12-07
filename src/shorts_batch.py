@@ -221,12 +221,12 @@ def render(key, scene_fn=None):
         w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af",
-                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                        "loudnorm=I=%d:TP=-1.5:LRA=11:print_format=json" % st.get("lufs", -14), "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
-    ln = ("loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:"
+    ln = ("loudnorm=I=%d:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:"
           "measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:"
-          "linear=true,aresample=44100").format(**m)
+          "linear=true,aresample=44100").format(**m) % st.get("lufs", -14)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out + ".video.mp4", "-i", wav,
                     "-c:v", "copy", "-af", ln, "-ac", "2", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", "-movflags", "+faststart", out], check=True)
