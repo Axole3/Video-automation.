@@ -142,6 +142,9 @@ def voices(ids):
                     chain = ("atempo=%.3f,highpass=f=60,lowshelf=f=180:g=3,equalizer=f=3000:t=q:w=1.2:g=-2.5,"
                              "highshelf=f=9000:g=%.1f,acompressor=threshold=-26dB:ratio=2:attack=15:release=250,"
                              "volume=%.1fdB" % (tempo * 0.95, shelf + 5.5, vol))
+                if vv.get("pitch"):                  # a lower, heavier voice: same woman, a little deeper
+                    chain = ("rubberband=pitch=%.4f:formant=preserved:pitchq=quality,"
+                             % (2 ** (vv["pitch"] / 12))) + chain
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
                             "atrim=%.2f:%.2f,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=%.2f:d=0.3,"
                             % (a, b, max(0, b - a - 0.3)) + chain, "-b:a", "192k", out], check=True)
@@ -191,7 +194,7 @@ def render(ids):
         nk.MAN, nk.WOMAN, nk.RIVAL = (cast(BASE[k], **cs.get(k, {})) for k in ("man", "woman", "rival"))
         sb.STORIES[str(s["id"])] = dict(out="%d_%s.mp4" % (s["id"], s["slug"]), lines=lines, sfx=sfx, amb=amb,
                                         gaps=[0] + [FEEL[f]["gap"] * (1.7 if s.get("slow") else 1) for f in s["feel"][1:]]
-                                        if s.get("feel") else None, lufs=-17 if s.get("slow") else -14,
+                                        if s.get("feel") else None, lufs=s.get("lufs", -21 if s.get("slow") else -14),
                                         caption_fn=make_caption(s.get("hook")) if s.get("hook") else caption_plain)
 
         def scene(c, n, ts, dur, specs=specs):
