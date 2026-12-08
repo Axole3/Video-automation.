@@ -393,7 +393,7 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 
 ## Night series 4 (231–235): whispered in your ear
 
-Each video is told by a different woman (Y01–Y05, in `voice_samples/voices35y/`): her real voice only (no breath effect),
+Each video is told by a different woman (Y01–Y05, in `voice_samples/voices35y/`): whispered for real (the voice model whispers from a whispered copy of her recording, no effect added),
 dry and close, slow with long pauses, and softer overall (about -17 LUFS) so your music can sit underneath.
 
 | Video | Voice | On-screen hook | Caption (closing line) |
