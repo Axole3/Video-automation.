@@ -391,10 +391,10 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 | 230_la_estacion.mp4 | Esperó en la estación hasta el último tren | La esperó toda la vida... ella llegó por otro. |
 
 
-## Night series 4 (231–235): whispered in your ear
+## Night series 4 (231–235): low, sad and quiet
 
-Each video is told by a different woman (Y01–Y05, in `voice_samples/voices35y/`): whispered for real (the voice model whispers from a whispered copy of her recording, no effect added),
-dry and close, slow with long pauses, and softer overall (about -17 LUFS) so your music can sit underneath.
+Each video is told by a different woman (Y01–Y05, in `voice_samples/voices35y/`): her real voice in a lower, sadder tone (1.5 semitones deeper, no whisper),
+dry and close, slow with long pauses, and quiet overall (about -21 LUFS) so your music can sit underneath.
 
 | Video | Voice | On-screen hook | Caption (closing line) |
 |---|---|---|---|
