@@ -393,7 +393,7 @@ Suggested hashtags: #historias #desamor #triste #amornocorrespondido #storytime 
 
 ## Night series 4 (231–235): low, sad and quiet
 
-Each video is told by a different woman (Y01–Y05, in `voice_samples/voices35y/`): her real voice in a lower, sadder tone (1.5 semitones deeper, no whisper),
+Each video is told by a different woman (Y01–Y05, in `voice_samples/voices35y/`): a soft, breathy natural voice (Z01–Z05 in `voice_samples/voices35z/`, no effects),
 dry and close, slow with long pauses, and quiet overall (about -21 LUFS) so your music can sit underneath.
 
 | Video | Voice | On-screen hook | Caption (closing line) |
@@ -403,3 +403,17 @@ dry and close, slow with long pauses, and quiet overall (about -21 LUFS) so your
 | 233_el_examen.mp4 | Y03 | Estudió de noche para que ella aprobara | Le enseñó todas las respuestas... menos la que importaba. |
 | 234_el_audio.mp4 | Y04 | Ella le mandó un audio por error | Siete segundos... y todo lo que él era cupo en una palabra. |
 | 235_la_estrella_fugaz.mp4 | Y05 | Los dos pidieron un deseo | Pidieron el mismo cielo... y solo uno tuvo suerte. |
+
+
+## Night series 5 (236–240): soft, breathy voices
+
+Same style as 231–235: one soft, breathy natural voice per video (Z01–Z05 in `voice_samples/voices35z/`, no effects),
+sad and slow with long pauses, quiet (about -21 LUFS) so your music sits underneath.
+
+| Video | Voice | On-screen hook | Caption (closing line) |
+|---|---|---|---|
+| 236_la_graduacion.mp4 | Z01 | La esperó con flores en su graduación | Celebró cada uno de sus logros... nunca fue uno de ellos. |
+| 237_medianoche.mp4 | Z02 | Cada año le escribía a medianoche | Él siempre recordó su día... ella ni siquiera recordó su nombre. |
+| 238_el_collar.mp4 | Z03 | Ahorró seis meses para este collar | Le compró lo que ella soñaba... pero ella soñaba con otro. |
+| 239_el_bolso.mp4 | Z04 | Le cuidó el bolso toda la fiesta | Lo invitó a la fiesta... para cuidarle el bolso. |
+| 240_la_despedida.mp4 | Z05 | Le escribió una carta para el avión | Le dio su corazón en una carta... y ella lo leyó en voz alta. |
