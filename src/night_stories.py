@@ -122,3 +122,5 @@ from night30_stories import STORIES as _S30  # noqa: E402
 STORIES += _S30
 from night35_stories import STORIES as _S35  # noqa: E402
 STORIES += _S35
+from night40_stories import STORIES as _S40  # noqa: E402
+STORIES += _S40
