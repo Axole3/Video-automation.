@@ -90,7 +90,7 @@ elif name == "song":
     # same halting first notes as day 9, then they find it: the end leads back into the start
     for t, m in zip([.0, .55, 1.0], [43, 59, 63]): add(music, pluck(m, 1, .5), S[16] - .1 + t, .5)
     arps(pluck, G, S[16] + 1.6, T["total"] - .3, .26, music, .6, .9, six, .01, .5)
-else:
+elif name == "call":
     C = [[48, 55, 60, 64], [45, 55, 60, 64], [41, 53, 57, 64], [43, 55, 59, 62]]
     arps(piano, C, 0, S[5] - .25, .44, music, .42, .6); add(fx, crowd(S[5]), 0, .42)
     x = np.arange(int(1.1 * SR)) / SR; r = (np.sin(2 * np.pi * 740 * x) + np.sin(2 * np.pi * 932 * x) * .8 + .3 * np.sin(2 * np.pi * 1480 * x)) * (np.sin(2 * np.pi * 11 * x) > 0) * np.minimum(1, (1.1 - x) * 12) * .16; r = f(r, 300, 6000)
@@ -106,6 +106,47 @@ else:
     for m in (48, 55, 64, 67, 72): x = piano(m, 4.5, .8); add(music, x, S[17] + .75, .5); add(wet, x, S[17] + .75, .7)
     add(wet, pad([48, 55, 64], T["total"] - S[16]), S[16], 1.3); add(fx, sfx("tick"), S[17] + .8, .3)
     for l, o in ((2, .5), (3, 1.0), (4, .2), (8, .3), (9, .1), (12, .15), (12, 1.3), (14, .4), (15, 1.7), (16, .2)): add(fx, sfx("pop"), S[l] + o, .08)
+
+elif name == "hoodie":
+    A = [[50, 57, 62, 65], [46, 58, 62, 65], [41, 57, 60, 65], [48, 55, 60, 64]]; B = [[41, 57, 60, 65], [48, 55, 60, 64], [50, 57, 62, 65], [46, 58, 62, 65]]
+    arps(piano, A, 0, S[7] - .2, .5, music, .46, .65); arps(piano, B, S[7], S[11] - .2, .42, music, .5, .78); add(wet, pad([53, 60, 65], S[11] - S[7]), S[7], 1.1)
+    arps(piano, B, S[12], S[13] - .1, .28, music, .46, .85)
+    wind = f(rg.standard_normal(n), 250, 900); g = np.zeros(n)
+    for a, b, v in ((S[1], S[3], .05), (S[4], S[6], .06), (S[12], S[13], .05)): g[int((a - .2) * SR):int((b - .2) * SR)] = v
+    fx += (wind * fftconvolve(g, np.ones(9600) / 9600, "same") * (1 + .5 * np.sin(np.arange(n) / SR * 1.7)))[:, None]
+    whoosh(S[2] + 1.8, .10); whoosh(S[9] + 1.1, .07); pop(S[6] + .3, .16); pop(S[6] + 1.3, .16)
+    for i in range(7): add(fx, sfx(f"footstep_0{i % 2 + 1}"), S[12] - .1 + i * .3, .14, -.6 + i * .2)
+    for i, m in enumerate([62, 57, 53, 50]): x = piano(m, 4, .5); add(music, x, S[13] + i * .95, .5); add(wet, x, S[13] + i * .95, .6)
+    add(wet, pad([38, 45], S[15] - S[14] + .5), S[14] - .2, 1.6)
+    for i, m in enumerate([65, 62, 60, 57, 50]): x = piano(m, 4.5, .5); add(music, x, S[15] + 1.7 + i * .55, .55); add(wet, x, S[15] + 1.7 + i * .55, .65)
+elif name == "ticket":
+    A = [[43, 55, 59, 62], [40, 55, 59, 64], [48, 55, 60, 64], [50, 57, 62, 66]]
+    arps(piano, A, 0, S[6] - .2, .48, music, .46, .65); add(wet, pad([43, 50, 59], S[6]), 0, .8)
+    arps(piano, [A[2], A[3]], S[6], S[6] + 1.4, .24, music, .5, .85)
+    add(fx, crowd(S[2]), 0, .3); cheer = crowd(S[9] - S[6]) + f(rg.standard_normal(len(crowd(S[9] - S[6]))), 500, 2600) * .012; q = np.arange(len(cheer)) / SR; add(fx, cheer * np.clip((q - 1.4) * 3, .15, 1), S[6] - .1, 1.0)
+    add(fx, noise(.12, 60, 260, .002, .1), S[6] + .55, 1.4); whoosh(S[6] + 1.0, .12)
+    r = f(rg.standard_normal(int((S[4] - S[3]) * SR)), 900, 6000); add(fx, r, S[3] - .2, .035)
+    for i, m in enumerate([62, 59, 55, 52, 50]): x = piano(m, 4, .5); add(music, x, S[9] + i * .8, .5); add(wet, x, S[9] + i * .8, .6)
+    add(wet, pad([40, 47, 55], S[11] - S[10] + .5), S[10] - .2, 1.2)
+    for i in range(12): add(fx, noise(.07, 1200, 5000, .003, .05), S[11] + i * .13, .12)
+    arps(piano, [A[2], A[3], A[1], A[0]], S[12] - .2, S[15] - .3, .44, music, .5, .72); add(wet, pad([48, 55, 64], S[15] - S[12]), S[12], 1.1)
+    x = piano(62, 4, .5); add(music, x, S[15], .5); add(wet, x, S[15], .8)
+    arps(piano, [[43, 55, 62, 67], [48, 60, 64, 67], [43, 59, 62, 67]], S[16], T["total"] - .3, .3, music, .55, .9); add(wet, pad([43, 55, 59, 62], T["total"] - S[16]), S[16], 1.7)
+    for i in range(5): add(fx, sfx(f"footstep_0{i % 2 + 1}"), S[16] + .9 + i * .24, .13, -.6 + i * .1)
+elif name == "party":
+    A = [[41, 57, 60, 65], [48, 55, 60, 64], [46, 58, 62, 65], [48, 58, 60, 64]]; M = [[50, 57, 62, 65], [46, 58, 62, 65]]
+    arps(piano, A, 0, S[5] - .2, .38, music, .48, .75); arps(piano, M, S[5], S[7] - .2, .62, music, .4, .5); add(wet, pad([50, 57, 65], S[7] - S[5]), S[5], .9)
+    for t in np.arange(S[4] - .1, S[7] - .2, 1.0): add(fx, sfx("tick"), t, .16)
+    for t in (S[7] + .85, S[7] + 1.35): x = tone(1319 if t < S[7] + 1 else 1047, 1.3, .35); add(fx, x, t, .55); add(wet, x, t, .25)
+    arps(piano, A, S[8], S[9] - .2, .22, music, .46, .85)
+    for i in range(8): add(fx, sfx(f"footstep_0{i % 2 + 1}"), S[8] - .1 + i * .23, .16, -.4 + i * .1)
+    add(fx, sfx("air_hiss_1"), S[9], .05)
+    for i, m in enumerate([62, 58, 57, 53, 50, 53, 57]): x = piano(m, 4, .5); add(music, x, S[9] + .5 + i * 1.0, .45); add(wet, x, S[9] + .5 + i * 1.0, .6)
+    add(wet, pad([46, 53, 62], S[12] - S[10]), S[10], 1.0); pop(S[11] + .2, .2)
+    arps(piano, A, S[12] + 1.9, S[15] - .3, .32, music, .5, .82); add(wet, pad([53, 60, 65], S[15] - S[12] - 1.5), S[12] + 1.7, 1.1); whoosh(S[12] + .7, .07); whoosh(S[12] + 2.2, .07)
+    add(fx, crowd(S[15] - S[14]), S[14] - .2, .3)
+    arps(piano, A, S[15], T["total"] - .3, .34, music, .52, .85); add(wet, pad([53, 57, 60, 65], T["total"] - S[16]), S[16], 1.6); x = tone(1319, 1.3, .35); add(fx, x, S[16] - .35, .4); add(fx, x * .8, S[16] - .05, .3)
+else: sys.exit(f"no score for {name}")
 
 t = np.arange(int(2.4 * SR)) / SR; ir = np.stack([f(rg.standard_normal(len(t)), 150, 4200) * np.exp(-t * 2.9) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0))
 rev = np.stack([fftconvolve(wet[:, k], ir[:, k])[:n] for k in range(2)], 1)

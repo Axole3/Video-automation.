@@ -87,7 +87,7 @@ function headSprite(k) {
 const tint = (c, f) => { const n = parseInt(c.slice(1), 16); return `rgb(${[n >> 16, n >> 8 & 255, n & 255].map(v => clamp(v * f, 0, 255) | 0)})`; };
 function face(c, k, p, T) {
   // blink every ~3.4 s, offset per character
-  const bt = (T + k.id.length * 1.37 + (k.blink || 0)) % 3.4, bl = bt < .16 ? Math.sin(bt / .16 * Math.PI) : 0;
+  const bt = (T + k.id.length * 1.37 + (k.blink || 0)) % 3.4, bl = bt < .16 && T > 1.5 ? Math.sin(bt / .16 * Math.PI) : 0;
   const lid = Math.min(.84, Math.max(p.lid ?? .12, bl)), [lx, ly] = p.look || [0, 0], brow = p.brow ?? 0, m = p.mouth ?? 0, op = p.open ?? 0;
   for (const s of [-1, 1]) {
     c.save(); c.translate(s * 62, 14);
@@ -106,8 +106,9 @@ function face(c, k, p, T) {
     c.restore();
   }
   const ns = k.nose ?? 1; ball(c, 0, 66, 25 * ns, 22 * ns, tint2(k.skin, k.noseC || 1.06), { d: 1, sh: .35 });
+  if (k.stache) put(c, clay('st' + k.hairC, 130, 44, g => { g.fillStyle = k.hairC; g.beginPath(); g.moveTo(65, 6); g.bezierCurveTo(30, -8, 0, 14, 2, 40); g.quadraticCurveTo(36, 30, 65, 30); g.quadraticCurveTo(94, 30, 128, 40); g.bezierCurveTo(130, 14, 100, -8, 65, 6); g.fill(); }, { r: 8, sh: .3, blur: 6 }), -65, 84);
   c.lineCap = 'round'; c.lineJoin = 'round';
-  const my = 126, mw = 44 * (1 - op * .3);
+  const my = k.stache ? 136 : 126, mw = 44 * (1 - op * .3);
   if (op > .06) {
     c.fillStyle = '#4b1720'; c.beginPath(); c.moveTo(-mw, my - 8 * m); c.quadraticCurveTo(0, my - 14 + 10 * m * .5, mw, my - 8 * m); c.quadraticCurveTo(mw * .8, my + 22 + 40 * op, 0, my + 16 + 46 * op); c.quadraticCurveTo(-mw * .8, my + 22 + 40 * op, -mw, my - 8 * m); c.fill();
     c.save(); c.clip(); c.fillStyle = '#f3ece0'; c.fillRect(-60, my - 26, 120, 24); c.fillStyle = '#c4565c'; el(c, 0, my + 30 + 40 * op, 34, 22); c.restore();
@@ -123,6 +124,8 @@ function torso(k) {
     if (k.style === 'hoodie') { g.fillStyle = dk; g.beginPath(); g.ellipse(140, 14, 84, 40, 0, 0, Math.PI); g.fill(); g.strokeStyle = '#e9e2d4'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(112, 44); g.lineTo(108, 122); g.moveTo(168, 44); g.lineTo(172, 112); g.stroke(); g.fillStyle = dk; rr(g, 66, 206, 148, 84, 26); g.fillStyle = tint(k.top, .9); rr(g, 72, 206, 136, 76, 22); }
     if (k.style === 'coat') { g.fillStyle = '#efe4d2'; g.beginPath(); g.moveTo(98, 0); g.lineTo(182, 0); g.lineTo(140, 92); g.fill(); g.strokeStyle = dk; g.lineWidth = 7; g.beginPath(); g.moveTo(98, 2); g.lineTo(140, 96); g.lineTo(140, 326); g.moveTo(182, 2); g.lineTo(140, 96); g.stroke(); g.fillStyle = dk; for (const y of [140, 206, 272]) el(g, 162, y, 9, 9); }
     if (k.style === 'jacket') { g.fillStyle = '#e8e2d6'; g.beginPath(); g.moveTo(106, 0); g.lineTo(174, 0); g.lineTo(184, 328); g.lineTo(96, 328); g.fill(); g.strokeStyle = dk; g.lineWidth = 8; g.beginPath(); g.moveTo(104, 0); g.lineTo(94, 328); g.moveTo(176, 0); g.lineTo(186, 328); g.stroke(); }
+    if (k.style === 'vest') { g.fillStyle = '#e07b2c'; g.beginPath(); g.moveTo(60, 4); g.lineTo(116, 0); g.lineTo(134, 328); g.lineTo(18, 328); g.lineTo(22, 120); g.fill(); g.beginPath(); g.moveTo(220, 4); g.lineTo(164, 0); g.lineTo(146, 328); g.lineTo(262, 328); g.lineTo(258, 120); g.fill(); g.fillStyle = '#f1ecd0'; g.fillRect(20, 170, 112, 26); g.fillRect(148, 170, 112, 26); g.fillRect(20, 238, 112, 26); g.fillRect(148, 238, 112, 26); }
+    if (k.num) { g.font = '700 130px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f4ead9'; g.fillText(k.num, 140, 180); }
     if (k.style === 'tee') { g.strokeStyle = dk; g.lineWidth = 9; g.beginPath(); g.ellipse(140, 4, 52, 28, 0, 0, Math.PI); g.stroke(); g.fillStyle = dk; g.fillRect(8, 306, 266, 8); }
   }, { r: 26, d: .9, sh: .45 });
 }
@@ -152,7 +155,7 @@ function person(c, k, p, T) {
   put(c, headSprite(k), -200, -200);
   if (p.back) { put(c, clay('bk' + k.id, 400, 400, g => { g.fillStyle = k.hairC; g.beginPath(); g.moveTo(30, 200); g.bezierCurveTo(20, 20, 380, 20, 370, 200); g.bezierCurveTo(376, 330, 310, 372, 200, 372); g.bezierCurveTo(90, 372, 24, 330, 30, 200); g.fill(); HAIR[k.hair](g); }, { r: 26 }), -200, -200); }
   else { face(c, k, p, T); put(c, clay('hr' + k.id, 400, 280, g => { g.fillStyle = k.hairC; HAIR[k.hair](g); }, { r: 13, d: 1.1, tex: 1.6, blur: 12 }), -200, -200); if (k.glasses) { c.strokeStyle = '#20191a'; c.lineWidth = 9; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 62, 16, 47, 45, 0, 0, TAU); c.stroke(); } c.beginPath(); c.moveTo(-16, 10); c.quadraticCurveTo(0, 0, 16, 10); c.stroke(); } }
-  if (p.cans === 'on') cans(c); c.restore();
+  if (p.cans === 'on') cans(c); if (p.onHead) p.onHead(c); c.restore();
   if (p.cans === 'neck') { c.save(); c.translate(0, 34); c.scale(.8, .55); cans(c, true); c.restore(); }
   if (p.front) p.front(c);
   if (!p.backL) arm(c, k, -1, ...L, p.bendL); if (!p.backR) arm(c, k, 1, ...R, p.bendR);

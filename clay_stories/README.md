@@ -1,6 +1,7 @@
 # Clay stories
 
-Narrated clay-style story videos, 1080x1920, about a minute each. Three stories: `headphones`, `song`, `call`.
+Narrated clay-style story videos, 1080x1920, about a minute each, with a female narrator (Kokoro `af_heart`).
+Stories: `headphones`, `song`, `call`, `hoodie`, `ticket`, `party`.
 Every step runs locally; the voice is Kokoro (open weights), and the music is synthesised in `audio.py`.
 
     pip install kokoro-onnx faster-whisper soundfile scipy numpy
@@ -13,6 +14,7 @@ Every step runs locally; the voice is Kokoro (open weights), and the music is sy
 
 - `stories.json`: narration, pauses, `*highlighted*` caption words. Change text here, then rerun all steps.
 - `story_<name>.js`: the scenes, keyed to narration lines, so they follow the voice timing.
+- `sets.js`: rooms and props shared by several stories.
 - `engine.js`: clay lighting, characters, captions, camera.
 
 Output goes to `build/`, which is not committed. Fonts: Poppins (OFL). `sfx/`: CC0, see `sfx/CREDITS.md`.
