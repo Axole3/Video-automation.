@@ -1,0 +1,238 @@
+{
+ "headphones": {
+  "voice": "am_michael",
+  "speed": 0.86,
+  "lines": [
+   {
+    "t": "He saved her the *same* seat for *212* days.",
+    "say": "He saved her the same seat for two hundred and twelve days.",
+    "gap": 0.8
+   },
+   {
+    "t": "Every morning, his bag held it.",
+    "gap": 0.65
+   },
+   {
+    "t": "Every morning, he *moved* it for her.",
+    "gap": 0.9
+   },
+   {
+    "t": "She always had her *headphones* in.",
+    "gap": 0.65
+   },
+   {
+    "t": "So he never said a word.",
+    "gap": 1.0
+   },
+   {
+    "t": "He just noticed things. She liked the *window*.",
+    "gap": 0.65
+   },
+   {
+    "t": "She hated *Mondays*.",
+    "gap": 0.8
+   },
+   {
+    "t": "On cold days, he gave her the side with the *heater*.",
+    "gap": 1.0
+   },
+   {
+    "t": "On day *213*, he decided to say hi.",
+    "say": "On day two hundred and thirteen, he decided to say hi.",
+    "gap": 0.8
+   },
+   {
+    "t": "He practiced in the mirror. *Fourteen* times.",
+    "gap": 1.4
+   },
+   {
+    "t": "But that morning, she walked right *past* him.",
+    "gap": 1.0
+   },
+   {
+    "t": "She sat in the back, next to someone *else*.",
+    "gap": 0.9
+   },
+   {
+    "t": "And she took her headphones *off*.",
+    "gap": 1.0
+   },
+   {
+    "t": "He had never heard her *laugh* before.",
+    "gap": 1.2
+   },
+   {
+    "t": "At her stop, the cord slipped out of her pocket.",
+    "gap": 1.1
+   },
+   {
+    "t": "It wasn't plugged into *anything*.",
+    "gap": 1.4
+   },
+   {
+    "t": "It *never* had been.",
+    "gap": 2.9
+   }
+  ]
+ },
+ "song": {
+  "voice": "am_michael",
+  "speed": 0.86,
+  "lines": [
+   {
+    "t": "He had *61* days to learn one song.",
+    "say": "He had sixty-one days to learn one song.",
+    "gap": 0.8
+   },
+   {
+    "t": "It was *her* favorite.",
+    "gap": 0.7
+   },
+   {
+    "t": "And he didn't even own a guitar.",
+    "gap": 0.8
+   },
+   {
+    "t": "So he sold his *bike*.",
+    "gap": 1.2
+   },
+   {
+    "t": "By day 9, his fingers were *bleeding*.",
+    "say": "By day nine, his fingers were bleeding.",
+    "gap": 1.1
+   },
+   {
+    "t": "By day 30, the *neighbors* knew the song too.",
+    "say": "By day thirty, the neighbors knew the song too.",
+    "gap": 1.2
+   },
+   {
+    "t": "On day 52, he finally played it without *stopping*.",
+    "say": "On day fifty-two, he finally played it without stopping.",
+    "gap": 1.3
+   },
+   {
+    "t": "And on day *61*, he played it for the whole school.",
+    "say": "And on day sixty-one, he played it for the whole school.",
+    "gap": 1.6
+   },
+   {
+    "t": "She was in the front row, *filming* all of it.",
+    "gap": 0.9
+   },
+   {
+    "t": "She was *crying*.",
+    "gap": 1.1
+   },
+   {
+    "t": "He thought she finally understood.",
+    "gap": 1.2
+   },
+   {
+    "t": "Then he saw who she *sent* it to.",
+    "gap": 2.7
+   },
+   {
+    "t": "The next day, she talked to him for the *first* time.",
+    "gap": 0.9
+   },
+   {
+    "t": "She only had one question.",
+    "gap": 2.5
+   },
+   {
+    "t": "He looked at his fingers.",
+    "gap": 1.0
+   },
+   {
+    "t": "And he said *yes*.",
+    "gap": 1.2
+   },
+   {
+    "t": "It took him *61* days.",
+    "say": "It took him sixty-one days.",
+    "gap": 1.9
+   }
+  ]
+ },
+ "call": {
+  "voice": "am_michael",
+  "speed": 0.86,
+  "lines": [
+   {
+    "t": "For *94* days, he faked a phone call at lunch.",
+    "say": "For ninety-four days, he faked a phone call at lunch.",
+    "gap": 0.8
+   },
+   {
+    "t": "It was better than looking *alone*.",
+    "gap": 1.0
+   },
+   {
+    "t": "He laughed at jokes *nobody* told.",
+    "gap": 0.8
+   },
+   {
+    "t": "He even left *pauses*, so it sounded real.",
+    "gap": 1.2
+   },
+   {
+    "t": "Then one day, in the *middle* of a call,",
+    "gap": 0.65
+   },
+   {
+    "t": "his phone *rang*.",
+    "gap": 1.8
+   },
+   {
+    "t": "Someone laughed. Then *everyone* did.",
+    "gap": 1.2
+   },
+   {
+    "t": "He answered it in the bathroom.",
+    "gap": 0.8
+   },
+   {
+    "t": "His mom asked if he was eating with his *friends*.",
+    "gap": 0.8
+   },
+   {
+    "t": "He said *yes*.",
+    "gap": 1.3
+   },
+   {
+    "t": "The next day, he took the table in the *corner*.",
+    "gap": 0.9
+   },
+   {
+    "t": "A girl was already there. On the *phone*.",
+    "gap": 0.9
+   },
+   {
+    "t": "She laughed. Then she left a *pause*.",
+    "gap": 1.0
+   },
+   {
+    "t": "Her screen was *off*.",
+    "gap": 1.3
+   },
+   {
+    "t": "He asked who she was talking to.",
+    "gap": 0.9
+   },
+   {
+    "t": "It took her a while to say: \"*Nobody*.\"",
+    "say": "It took her a while to say. Nobody.",
+    "gap": 1.2
+   },
+   {
+    "t": "He said, \"I *know* him. We talk every day.\"",
+    "gap": 1.2
+   },
+   {
+    "t": "And they both *hung up*.",
+    "gap": 2.7
+   }
+  ]
+ }
+}
