@@ -289,6 +289,10 @@ int main(int ac,char**av){
           if(br){cs2[k]=1;cs1[k]+=(1-cs1[k])*(1-expf(-dt/.05f));}else{cs2[k]*=expf(-dt/2.8f);cs1[k]+=(cs2[k]*cs2[k]*.9f-cs1[k])*(1-expf(-dt/.8f));}}}
     }
     fwrite(ev.data(),4,ev.size(),fe);ev.clear();
+    // texture decay belongs to the simulation: it must also run on frames that are not drawn
+    if(M==SNOW||M==FOAM||M==SAND){float k=expf(-dt/6);
+      #pragma omp parallel for
+      for(size_t i=0;i<N;i++)a_[i]*=k;}
     if(f<start||(skip&&f%skip!=skip-1))continue;
     tk(0);// ---- compose height
     float amp=M==SAND?3.4f:M==SNOW?3.0f:M==FOAM?2.2f:M==VELVET?1.2f:0;
@@ -302,9 +306,6 @@ int main(int ac,char**av){
       else if(M==CRUST){int k=cid[i];float b=cs1[k],e=ced[i],dx=x-ccx[k],dy=y-ccy[k];float gap=1.2f+b*7;z=b*((cs3[k]-.5f)*.34f*dx+(cs4[k]-.5f)*.34f*dy-9)+ (e<gap+5?-(gap+5-e)*(gap+5-e)*.10f:0)+2.5f*texn(Tfbm,x,y);z=max(z,-26.f);
         for(auto&bb:B){float d2=(x-bb.x)*(x-bb.x)+(y-bb.y)*(y-bb.y);if(d2<bb.R*bb.R){float zb=bb.z-sqrtf(bb.R*bb.R-d2);if(z>zb)z=zb;}}}
       Z[i]=z;}
-    if(M==SNOW||M==FOAM||M==SAND){float k=expf(-dt/6);
-      #pragma omp parallel for
-      for(size_t i=0;i<N;i++)a_[i]*=k;}
     tk(1);// normals
     #pragma omp parallel for
     for(int y=1;y<GH-1;y++){float*z=&Z[(size_t)y*GW];for(int x=1;x<GW-1;x++){NX[(size_t)y*GW+x]=(z[x+1]-z[x-1])*.5f;NY[(size_t)y*GW+x]=(z[x+GW]-z[x-GW])*.5f;}}

@@ -17,15 +17,16 @@ BLOCKS={**{f'tingle_{m}':(m,40+i,None,4,1.0) for i,(_,m,_,_) in enumerate(SHORTS
  **{f'descent_{m}':(m,80+i,st,4,1.35) for i,(m,st) in enumerate([('snow','wave'),('honey','loops'),('mercury','cross'),('moss','wave'),('velvet','loops')])}}
 def font(sz,w='Light'):
     return ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{w}.otf',sz)
-def card(fn,W,H,lines,y,x=None):
+PALE={'snow','foam','pins','crust'}   # white type vanishes on these
+def card(fn,W,H,lines,y,x=None,dark=False):
     """lines: (text,size,weight,alpha)"""
     im=Image.new('RGBA',(W,H),(0,0,0,0)); sh=Image.new('L',(W,H),0); a=Image.new('L',(W,H),0); ds,da=ImageDraw.Draw(sh),ImageDraw.Draw(a)
     for t,s,w,al in lines:
         f=font(s,w); tw=da.textlength(t,font=f); px=(W-tw)/2 if x is None else x
         ds.text((px,y),t,font=f,fill=200); da.text((px,y),t,font=f,fill=int(255*al)); y+=int(s*1.5)
     sh=sh.filter(ImageFilter.GaussianBlur(16)).point(lambda v:min(255,int(v*1.5)))
-    im=Image.composite(Image.new('RGBA',(W,H),(0,0,0,150)),im,sh); im.putalpha(sh.point(lambda v:int(v*.6)))
-    top=Image.new('RGBA',(W,H),(255,250,242,0)); top.putalpha(a); im.alpha_composite(top); im.save(fn)
+    g=(255,253,250,255) if dark else (0,0,0,150); im=Image.new('RGBA',(W,H),g); im.putalpha(sh.point(lambda v:int(v*(.8 if dark else .6))))
+    top=Image.new('RGBA',(W,H),(34,30,34,0) if dark else (255,250,242,0)); top.putalpha(a); im.alpha_composite(top); im.save(fn)
 def frames(m,c,name,start,count,venc,W,H,vf=None,extra=[]):
     p=f'{TMP}/{name}.path'; ev=f'{TMP}/{name}.ev'; choreo.write(c,p)
     r=sp.Popen([HERE+'/render',m,str(W),str(H),p,ev,str(choreo.LOOK[m]['ball']),'0',str(start)],stdout=sp.PIPE)
@@ -40,14 +41,41 @@ def extend(c,idx):   # frame index list -> new control dict
     d['n']=len(idx); d['t']=np.arange(len(idx))/FPS; return d
 V264=lambda crf,pre,mr:['-c:v','libx264','-preset',pre,'-crf',str(crf),'-maxrate',mr,'-bufsize','16M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-g','60','-bf','2']
 def short(i):
-    slug,m,seed,title=SHORTS[i]; W,H=1080,1920; c0=choreo.make(m,6,W,H,seed=seed); N=c0['n']; off=int(.8*FPS); pre=2*N//6
-    idx=np.arange(-pre+off,N+off)%N; c=extend(c0,idx)          # two silent warm up cycles, then a perfect loop
-    card(f'{TMP}/{slug}.png',W,H,[(title,76,'Light',.96),('headphones on',38,'Regular',.86),('the edge of the screen is your ear',38,'Regular',.86)],250)
+    slug,m,seed,title=SHORTS[i]; W,H=1080,1920; c0=choreo.make(m,6,W,H,seed=seed); N=c0['n']; off=int(.8*FPS); pre=N if m=='sequin' else 2*N//6
+    idx=np.arange(-pre+off,N+off)%N; c=extend(c0,idx)          # silent warm up cycles
+    card(f'{TMP}/{slug}.png',W,H,[(title,76,'Light',.96),('headphones on',38,'Regular',.86),('the edge of the screen is your ear',38,'Regular',.86)],250,dark=m in PALE)
     vf="[0:v]format=yuv420p[b];[1:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,fade=t=out:st=3.6:d=0.9:alpha=1[t];[b][t]overlay=shortest=0:eof_action=pass[v]"
     v=f'{TMP}/{slug}.v.mp4'; ev=frames(m,c,slug,pre,N,V264(21,'faster','9M')+[v],W,H,vf,['-loop','1','-t','4.6','-r',str(FPS),'-i',f'{TMP}/{slug}.png'])
+    if m!='sequin': head(i)
+    finish(i,c,pre,ev)
+def finish(i,c,pre,ev):
+    slug,m,seed,title=SHORTS[i]; v=f'{TMP}/{slug}.v.mp4'
     a=sound.synth(c,m,ev,seed)[int(pre/FPS*SR):]; a=sound.master(a,-19,.02); sf.write(f'{TMP}/{slug}.wav',a,SR,subtype='PCM_24')
     sp.run(['ffmpeg','-loglevel','error','-y','-i',v,'-i',f'{TMP}/{slug}.wav','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart','-metadata','title='+title,f'{OUT}/shorts/{slug}.mp4'],check=True)
     print('done',slug,flush=True)
+def head(i):
+    """Close the loop. Pushed grains never return to where they were, so frame 0 cannot follow the last frame exactly.
+    Render what really comes after the last frame, open the video with that, then dissolve into the original (same ball position)."""
+    slug,m,seed,title=SHORTS[i]; W,H=1080,1920; c0=choreo.make(m,6,W,H,seed=seed); N=c0['n']; off=int(.8*FPS); pre=2*N//6; v=f'{TMP}/{slug}.v.mp4'
+    k=sp.run(['ffprobe','-v','error','-select_streams','v','-skip_frame','nokey','-show_entries','frame=pts_time','-of','csv=p=0',v],capture_output=True,text=True).stdout.replace(',',' ').split()
+    K=min(q for q in (round(float(t)*FPS) for t in k) if q>=180)
+    c=extend(c0,np.arange(-pre+off,N+off+K)%N); card(f'{TMP}/{slug}.png',W,H,[(title,76,'Light',.96),('headphones on',38,'Regular',.86),('the edge of the screen is your ear',38,'Regular',.86)],250,dark=m in PALE)
+    a,b=138/FPS,178/FPS
+    vf=f"[0:v]format=yuv420p[n];[2:v]fps={FPS},format=yuv420p[o];[n][o]blend=all_expr='A+(B-A)*clip((T-{a})/({b}-{a}),0,1)':shortest=1[b];[1:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,fade=t=out:st=3.6:d=0.9:alpha=1[t];[b][t]overlay=eof_action=pass,format=yuv420p[v]"
+    frames(m,c,slug+'_head',pre+N,K,V264(21,'faster','9M')+[f'{TMP}/{slug}.h.mp4'],W,H,vf,['-loop','1','-t','4.6','-r',str(FPS),'-i',f'{TMP}/{slug}.png','-i',v])
+    sp.run(['ffmpeg','-loglevel','error','-y','-i',v,'-c','copy','-f','segment','-segment_times',str((K-.5)/FPS),'-reset_timestamps','1',f'{TMP}/{slug}.s%d.mp4'],check=True)
+    with open(f'{TMP}/{slug}.txt','w') as fh: fh.write(f"file '{os.path.abspath(TMP)}/{slug}.h.mp4'\nfile '{os.path.abspath(TMP)}/{slug}.s1.mp4'\n")
+    sp.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',f'{TMP}/{slug}.txt','-c','copy',f'{TMP}/{slug}.v2.mp4'],check=True); os.replace(f'{TMP}/{slug}.v2.mp4',v)
+def reseam(name,D=45):
+    """same idea for the long form scenes, which play several times in a row"""
+    fn=f'{TMP}/{name}.mp4'; m,seed,style,ncy,slow=BLOCKS[name]
+    if os.path.exists(fn+'.ok'): return
+    if m not in('honey','pins','crust','sequin'):
+        c0=choreo.make(m,ncy,W2,H2,seed=seed,style=style,slow=slow); N=c0['n']; pre=N//2 if ncy==4 else N//3
+        frames(m,extend(c0,np.arange(-pre,N+D)%N),name+'_seam',pre+N,D,['-c:v','libx264','-preset','ultrafast','-qp','8','-pix_fmt','yuv420p',f'{TMP}/{name}_seam.mp4'],W2,H2)
+        vf=f"[0:v]split[a][b];[a]trim=end_frame={D},setpts=PTS-STARTPTS[a1];[b]trim=start_frame={D},setpts=PTS-STARTPTS[b1];[1:v][a1]blend=all_expr='A+(B-A)*N/{D}'[h];[h][b1]concat=n=2[v]"
+        sp.run(['ffmpeg','-loglevel','error','-y','-i',fn,'-i',f'{TMP}/{name}_seam.mp4','-filter_complex',vf,'-map','[v]','-frames:v',str(N),*V264(15,'veryfast','40M'),fn+'.tmp.mp4'],check=True); os.replace(fn+'.tmp.mp4',fn)
+    open(fn+'.ok','w').close(); print('seam',name,flush=True)
 def block(name):
     fn=f'{TMP}/{name}.mp4'
     if os.path.exists(fn): return
@@ -81,7 +109,7 @@ def longv(k):
     for i,(t0,b) in enumerate(marks):
         p=plan[i][1]; d=dur(b); lab=NAME[BLOCKS[b][0]]
         lines=[(L['title'][0],92,'Light',.96),('headphones on  ·  the edge of the screen is your ear',34,'Regular',.86)] if i==0 else [(lab,46,'Light',.9)]
-        png=f'{TMP}/{k}_{i}.png'; card(png,W2,H2,lines,400 if i==0 else 930,None if i==0 else 90); show=i==0 or k=='tingle'
+        png=f'{TMP}/{k}_{i}.png'; dk=BLOCKS[b][0] in PALE; card(png,W2,H2,lines,400 if i==0 else 930,None if i==0 else 90,dk); show=i==0 or k=='tingle'
         if k=='tingle' and i==0: lines.append((lab,40,'Light',.8)); card(png,W2,H2,lines,390)
         for q in range(p):
             if k!='descent' and 0<q<p-1: key=f'{k}_mid_{b}'
@@ -93,7 +121,8 @@ def longv(k):
             if q==p-1: f.append(f'fade=t=out:st={d-1.2}:d=1.2')
             if k=='descent':   # screen sinks to black over the video
                 n0=(t0+q*d)/tot; n1=(t0+(q+1)*d)/tot; g=lambda u: float(np.interp(u,[0,.15,.55,.8,1],[.92,.80,.34,.07,0])); a,bb=g(n0),g(n1)
-                K=f"({a:.5f}+({bb-a:.5f})*t/{d:.4f})"; f.append(f"eq=contrast='{K}':brightness='-0.4373*(1-{K})':saturation='{K}':eval=frame")
+                df=d/max(a-bb,1e-6); S=(1-a)*df   # a slice of one long linear fade; shifted clock, because fade cannot start before 0
+                f.append(f"setpts=PTS+{S:.5f}/TB,fade=t=out:st=0:d={df:.5f},setpts=PTS-{S:.5f}/TB")
             chain=(','.join(f) or 'null')
             vf=f'[0:v]{chain}[b]'
             inp=['-i',f'{TMP}/{b}.mp4']
@@ -106,5 +135,9 @@ def longv(k):
 if __name__=='__main__':
     os.makedirs(OUT+'/shorts',exist_ok=True); os.makedirs(OUT+'/long',exist_ok=True); w,a=sys.argv[1],sys.argv[2]
     if w=='short': [short(i) for i in (range(10) if a=='all' else [int(a)-1])]
-    if w=='block': [block(b) for b in (BLOCKS if a=='all' else [b for b in BLOCKS if b.startswith(a)])]
+    if w=='head':   # patch finished shorts in place
+        for i in (range(10) if a=='all' else [int(z)-1 for z in a.split(',')]):
+            slug,m,seed,_=SHORTS[i]; head(i); v=f'{TMP}/{slug}.v.mp4'; t=f'{OUT}/shorts/{slug}.mp4'
+            sp.run(['ffmpeg','-loglevel','error','-y','-i',v,'-i',t,'-map','0:v','-map','1:a','-c','copy','-movflags','+faststart','-metadata','title='+SHORTS[i][3],t+'.tmp.mp4'],check=True); os.replace(t+'.tmp.mp4',t); print('head',slug,flush=True)
+    if w=='block': [(block(b),reseam(b)) for b in (BLOCKS if a=='all' else [b for b in BLOCKS if b.startswith(a)])]
     if w=='long': longv(a)
