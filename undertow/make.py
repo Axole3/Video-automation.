@@ -94,6 +94,7 @@ LONG={
  'garden':dict(file='A_black_sand_garden',title=['black sand garden'],plan=[('garden_a',3),('garden_b',3),('garden_c',3),('garden_a',3),('garden_c',3),('garden_b',3),('garden_a',2)],lufs=-23),
  'tingle':dict(file='B_find_your_tingle',title=['find your tingle'],plan=[(f'tingle_{m}',3) for m in('sand','pins','velvet','honey','crust','moss','foam','sequin','snow','mercury')],lufs=-23),
  'descent':dict(file='C_the_descent',title=['the descent'],plan=[('descent_snow',5),('descent_honey',5),('descent_mercury',5),('descent_moss',5),('descent_velvet',8)],lufs=-25)}
+RATE={'garden':'3100k','tingle':'6M','descent':'4M','tingle_sand':'4500k','tingle_moss':'4500k'}   # keeps each long video under 500 MB
 NAME={m:t for _,m,_,t in SHORTS}; NAME['foam']='soft foam'
 def dur(b): _,_,_,n,s=BLOCKS[b]; return n*choreo.CYC*s
 def longv(k):
@@ -128,7 +129,7 @@ def longv(k):
             inp=['-i',f'{TMP}/{b}.mp4']
             if q==0 and show: inp+=['-loop','1','-t','7','-r',str(FPS),'-i',png]; vf+=";[1:v]format=rgba,fade=t=in:st=1:d=1:alpha=1,fade=t=out:st=5.4:d=1.4:alpha=1[t];[b][t]overlay=eof_action=pass,format=yuv420p[v]"
             else: vf+=';[b]format=yuv420p[v]'
-            sp.run(['ffmpeg','-loglevel','error','-y',*inp,'-filter_complex',vf,'-map','[v]','-frames:v',str(int(round(d*FPS))),*V264(23,'faster','6M'),fn+'.tmp.mp4'],check=True); os.rename(fn+'.tmp.mp4',fn)
+            sp.run(['ffmpeg','-loglevel','error','-y',*inp,'-filter_complex',vf,'-map','[v]','-frames:v',str(int(round(d*FPS))),*V264(23,'slow',RATE.get(b,RATE[k])),fn+'.tmp.mp4'],check=True); os.rename(fn+'.tmp.mp4',fn)
     with open(f'{TMP}/{k}.txt','w') as fh: fh.writelines(f"file '{os.path.abspath(p)}'\n" for p in parts)
     sp.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',f'{TMP}/{k}.txt','-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart',f"{OUT}/long/{L['file']}.mp4"],check=True)
     print('done',k,[(f'{int(t//60)}:{int(t%60):02d}',NAME[BLOCKS[b][0]]) for t,b in marks],'total',tot,flush=True)
@@ -139,5 +140,8 @@ if __name__=='__main__':
         for i in (range(10) if a=='all' else [int(z)-1 for z in a.split(',')]):
             slug,m,seed,_=SHORTS[i]; head(i); v=f'{TMP}/{slug}.v.mp4'; t=f'{OUT}/shorts/{slug}.mp4'
             sp.run(['ffmpeg','-loglevel','error','-y','-i',v,'-i',t,'-map','0:v','-map','1:a','-c','copy','-movflags','+faststart','-metadata','title='+SHORTS[i][3],t+'.tmp.mp4'],check=True); os.replace(t+'.tmp.mp4',t); print('head',slug,flush=True)
+    if w=='audio':   # new sound for one finished short, picture untouched
+        i=int(a)-1; slug,m,seed,_=SHORTS[i]; c0=choreo.make(m,6,1080,1920,seed=seed); N=c0['n']; pre=N if m=='sequin' else 2*N//6
+        finish(i,extend(c0,np.arange(-pre+int(.8*FPS),N+int(.8*FPS))%N),pre,f'{TMP}/{slug}.ev')
     if w=='block': [(block(b),reseam(b)) for b in (BLOCKS if a=='all' else [b for b in BLOCKS if b.startswith(a)])]
     if w=='long': longv(a)

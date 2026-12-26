@@ -11,7 +11,7 @@ MAT={
  'snow':   dict(grains=[(.55,2200,5200,3,.55),(.35,700,1900,8,.9)], fric=[(500,3000,.35)], body=.6, crunch=.85, settle=.5),
  'moss':   dict(grains=[(.35,2500,6500,2,.35),(.12,800,2000,6,.35)], fric=[(700,4500,.55),(200,800,.35)], body=.45, settle=.4),
  'pins':   dict(grains=[(.02,2500,4500,2,.15)], fric=[(300,1200,.10)], body=.45, settle=.0, ev='pin'),
- 'foam':   dict(grains=[(1.3,3500,9000,1.0,.40),(.35,1200,3000,3,.35)], fric=[(300,1600,.25)], body=.5, settle=2.2),
+ 'foam':   dict(grains=[(1.3,3500,9000,1.0,.40),(.35,1200,3000,3,.35)], fric=[(300,1600,.25)], body=.5, settle=2.2, tame=1.7),
  'mercury':dict(grains=[], fric=[(150,600,.22)], body=.6, bubbles=(.075,260,1150,38,1.6), settle=.6),
  'crust':  dict(grains=[(.10,2500,6000,2,.35),(.05,900,2200,5,.3)], fric=[(300,1500,.22)], body=.6, settle=.3, ev='crack'),
  'sequin': dict(grains=[(.12,3000,6500,2,.18)], fric=[(1200,4500,.16)], body=.4, settle=.1, ev='sequin'),
@@ -115,6 +115,8 @@ def synth(c,material,evfile,seed=0,dark=0.0):
             for t,x,s,k in ev:
                 if nb>1 and (x>0)!=(c['x'][b][min(int(t*fps),c['n']-1)]>0): continue
                 g={'pin':.95,'crack':1.5,'sequin':.8}[M['ev']]*(.35+.65*s)*(.45 if k==1 else 1); place(y,t,bank[rng.integers(len(bank))],g*rng.lognormal(0,.25))
+        if 'tame' in M:              # dense fizz: round off the treble spikes so it never prickles at the ear
+            h=hp(y,2200); r=np.sqrt((h[rel>.1]**2).mean()+1e-12)*M['tame']; y=lp((y-h)+.8*r*np.tanh(h/r),8500,1)
         # the DROP: same texture heard through skin - lows bloom, highs are gone
         body=lp(pink(n,rng),150,2)+.6*bp(pink(n,rng),150,420)
         rough=1+.55*np.sin(2*np.pi*40*ts+1.5*slow(n,3,rng))                      # 40 Hz band energy

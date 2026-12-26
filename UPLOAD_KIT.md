@@ -19,12 +19,12 @@ Tags: #asmr #undertowasmr #notalking #tingles #oddlysatisfying #binaural
 
 ## Long videos (16:9)
 
-**A. Black Sand Garden | 20 minutes, one trigger, no talking (Undertow ASMR)**
+**A. Black Sand Garden | 19 minutes, one trigger, no talking (Undertow ASMR)**
 One rake, one garden, nothing else. For people who lose the tingle when triggers keep changing.
 
 **B. Find Your Tingle | 10 materials, ear to ear (Undertow ASMR)**
 Ask viewers to comment the timestamp that got them. That tells you which materials to make next.
-Chapters are in `CHAPTERS.txt`.
+Chapters are in `undertow/CHAPTERS.txt`.
 
 **C. The Descent | gets darker until you're asleep (Undertow ASMR)**
 Each cycle is slower than the Shorts. The sound loses its highs and the screen fades to black.
